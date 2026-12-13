@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c9c4e7">
   <title>Mi mundo — Portfolio creativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
@@ -143,31 +144,25 @@
   top: 0;
   animation: arrival-spark-burst 1.6s ease-out 1.85s forwards;
 }
-/* Las chispas trazan arcos desde la cintura hacia los lados. */
-.spark-arc-1 { --dx: -15vw; --peak: -15vh; --end: -7vh; }
-.spark-arc-2 { --dx: -11vw; --peak: -23vh; --end: -17vh; }
-.spark-arc-3 { --dx: -5vw;  --peak: -29vh; --end: -25vh; }
-.spark-arc-4 { --dx:  5vw;  --peak: -29vh; --end: -25vh; }
-.spark-arc-5 { --dx:  11vw; --peak: -23vh; --end: -17vh; }
-.spark-arc-6 { --dx:  15vw; --peak: -15vh; --end: -7vh; }
+/* Individual curved paths begin around the torso and waist. */
+.spark-arc-1 { --start-x: -2cqw; --start-y: -4cqh; --mid-x: -23cqw; --mid-y: -25cqh; --end-x: -60cqw; --end-y: -31cqh; }
+.spark-arc-2 { --start-x:  1cqw; --start-y: -3cqh; --mid-x:  24cqw; --mid-y: -20cqh; --end-x:  53cqw; --end-y: -27cqh; }
+.spark-arc-3 { --start-x: -5cqw; --start-y: -2cqh; --mid-x: -28cqw; --mid-y: -6cqh;  --end-x: -56cqw; --end-y: 1cqh; }
+.spark-arc-4 { --start-x:  2cqw; --start-y: -1cqh; --mid-x:  28cqw; --mid-y: -4cqh;  --end-x:  56cqw; --end-y: 3cqh; }
+.spark-arc-5 { --start-x: -2cqw; --start-y:  2cqh; --mid-x: -31cqw; --mid-y: 13cqh;  --end-x: -57cqw; --end-y: 37cqh; }
+.spark-arc-6 { --start-x:  2cqw; --start-y:  2cqh; --mid-x:  27cqw; --mid-y: 15cqh;  --end-x:  52cqw; --end-y: 34cqh; }
 @keyframes arrival-spark-burst {
-  0% {
+  from {
     opacity: 1;
-    transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
+    transform: translate(calc(-50% + var(--start-x)), calc(-50% + var(--start-y))) scale(1.08);
   }
-  65% {
+  55% {
     opacity: 1;
-    transform: translate(
-      calc(-50% + clamp(-185px, var(--dx) * .72, 185px)),
-      calc(-50% + clamp(-220px, var(--peak), 0px))
-    ) rotate(95deg) scale(1.08);
+    transform: translate(calc(-50% + var(--mid-x)), calc(-50% + var(--mid-y))) rotate(90deg) scale(1.08);
   }
-  100% {
+  to {
     opacity: 0;
-    transform: translate(
-      calc(-50% + clamp(-230px, var(--dx), 230px)),
-      calc(-50% + clamp(-210px, var(--end), 0px))
-    ) rotate(160deg) scale(.85);
+    transform: translate(calc(-50% + var(--end-x)), calc(-50% + var(--end-y))) rotate(160deg) scale(.85);
   }
 }
 @media (prefers-reduced-motion: reduce) { .spark-origin { display: none; } }
@@ -183,6 +178,9 @@
 .item.contact{--item-tilt:4deg}
 .item.guestbook{--item-tilt:-4deg}
 .item .emoji{display:block;font-size:clamp(66px,4.8vw,84px)!important;line-height:1;margin:0 0 8px;filter:drop-shadow(0 0 7px rgba(255,239,193,.82)) drop-shadow(0 0 15px rgba(255,190,220,.52)) drop-shadow(0 0 24px rgba(143,171,255,.36));animation:item-icon-float 3.2s ease-in-out infinite;animation-delay:var(--float-delay,0s)}
+.item b{animation:item-label-float 3.2s ease-in-out infinite;animation-delay:var(--float-delay,0s)}
+@keyframes item-label-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -11px;rotate:-3deg}}
+@media(prefers-reduced-motion:reduce){.item b{animation:none}}
 @keyframes item-icon-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-11px) rotate(-3deg)}}
 @media(max-width:700px){.item .emoji{font-size:clamp(52px,10vw,66px)!important;margin-bottom:6px}}
 @media(max-width:390px){.item .emoji{font-size:48px!important}}
@@ -191,7 +189,7 @@
 .item b{font-size:14px!important;color:#fff!important;text-shadow:0 1px 5px rgba(13,15,48,.85)}@media(max-width:700px){.item b{font-size:12px!important}}
 @media(hover:hover){
 .item b{opacity:0;transform:translateY(-7px);transition:opacity .24s ease,transform .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.item:hover b,.item:focus-visible b{opacity:1;transform:translateY(13px)}
+.item:hover b,.item:focus-visible b{opacity:1;transform:translateY(3px)}
 }
   [hidden]{display:none!important}dialog#page{width:min(700px,calc(100% - 32px));max-height:88vh;overflow:auto}.page-head{background:#20264f;color:#fff;border-bottom-color:#151a3c}.page-head .tiny{color:#fff;opacity:.78}.page-head h2{color:#fff}.page-body{background:#fff;padding:24px 28px 28px}
   .page-foot{display:none}
@@ -216,7 +214,20 @@
       padding: clamp(12px, 3svh, 36px) 0;
     }
     #inicio .intro { padding: 0 clamp(4px, 2vw, 32px); text-align: left; }
+    @media (min-width: 701px) {
+      #inicio .intro { position: static; transform: none; align-self: center; margin-top: -58vh; }
+      #inicio .intro > .eyebrow {
+        position: fixed;
+        top: clamp(16px, 4vh, 38px);
+        right: clamp(20px, 4vw, 60px);
+        white-space: nowrap;
+        z-index: 4;
+      }
+    }
+
     .intro h1 { font-size: clamp(34px, 4vw, 64px); }
+    #inicio .intro h1 { color: #fff; font-family: "VT323", monospace; font-weight: 400; font-size: clamp(58px, 6vw, 92px); letter-spacing: 0; }
+    #inicio .intro h1 em { color: #a9ddff; }
     #inicio .pack {
       left: auto; margin: 0 auto; transform: none;
       width: 100%; max-width: 1050px;
@@ -252,34 +263,53 @@
       #inicio { padding-block: 6px; }
       .intro h1 { font-size: clamp(28px, 4vw, 40px); }
     }
-@media (hover: none) and (pointer: coarse) {
- .sky-art .twinkle { animation-name: touch-star-twinkle; filter: none; }
- @keyframes touch-star-twinkle {
-  0%, 100% { opacity: .20; scale: .7; filter: none; }
-  50% { opacity: .75; scale: 1.25; filter: none; }
- }
- .character-card:after, .star-trail, .spiral-star, .arrival-spark {
-  color: #ffe9ac; text-shadow: none; filter: none;
-  font-size: 0; width: var(--star-size); height: var(--star-size);
-  background: #ffe9ac;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
- }
- .character-card:after { --star-size: clamp(72px, 12vw, 150px); }
- .star-trail { --star-size: clamp(48px, 8vw, 100px); }
- .spiral-star { --star-size: clamp(22px, 3.5vw, 40px); }
- .arrival-spark { --star-size: clamp(48px, 6vw, 80px); }
-}
 
-@media (hover: none) and (pointer: coarse) {
-  .sky-art .cloud-drift-a, .sky-art .cloud-drift-b, .sky-art .cloud-drift-c {
-    filter: none;
-  }
-  .item .emoji { filter: drop-shadow(0 0 7px rgba(255,230,200,.65)); }
-  dialog::backdrop, .image-zoom::backdrop { backdrop-filter: none; }
-  html.is-zooming *, html.is-zooming *::before, html.is-zooming *::after {
-    animation-play-state: paused !important;
-  }
+dialog#page.projects-open .page-head { overflow:hidden; isolation:isolate; }
+dialog#page.projects-open .page-head::before {
+ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.34;
+ background: radial-gradient(ellipse at 18% 110%, #818bc8 0 11%, transparent 12%), radial-gradient(ellipse at 30% 110%, #818bc8 0 17%, transparent 18%), radial-gradient(ellipse at 76% -25%, #7f8ac3 0 13%, transparent 14%), radial-gradient(ellipse at 92% -30%, #7f8ac3 0 17%, transparent 18%);
 }
+dialog#page.projects-open .page-head::after {
+ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+ background-image:
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.8px),
+  radial-gradient(circle, #fff0b7 0 1.5px, transparent 2.2px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.6px),
+  radial-gradient(circle, #fff0b7 0 1.5px, transparent 2.2px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px),
+  radial-gradient(circle, #fff0b7 0 1.5px, transparent 2.2px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px),
+  radial-gradient(circle, #fff0b7 0 1.5px, transparent 2.2px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px),
+  radial-gradient(circle, #fff0b7 0 1px, transparent 1.7px);
+ background-size:5px 5px, 6px 6px, 5px 5px, 6px 6px, 5px 5px, 5px 5px, 6px 6px, 5px 5px, 5px 5px, 6px 6px, 5px 5px, 5px 5px;
+ background-position:5% 23%, 12% 72%, 21% 15%, 28% 80%, 36% 38%, 43% 13%, 51% 69%, 59% 25%, 68% 83%, 76% 18%, 84% 61%, 94% 28%;
+ background-repeat:no-repeat; opacity:.24; animation:header-stars 4s ease-in-out infinite alternate;
+}
+dialog#page.projects-open .page-head .header-star {
+ position:absolute; z-index:0; pointer-events:none; color:#fff0b7;
+ font: 11px/1 Georgia,serif; opacity:.2;
+ animation:header-stars 4s ease-in-out infinite alternate;
+}
+dialog#page.projects-open .page-head .header-star:nth-of-type(even) { animation-delay:-2s; }
+@keyframes header-stars { from {opacity:.12} to {opacity:.4} }
+dialog#page.projects-open .close { background:#20264f; border:1px solid #fff0b7; color:#fff0b7; transition:transform .25s ease; }
+dialog#page.projects-open .close:hover { transform:rotate(18deg); }
+@media(prefers-reduced-motion:reduce){dialog#page.projects-open .page-head::after,dialog#page.projects-open .page-head .header-star {animation:none}}
+.carousel-window { touch-action:pan-y pinch-zoom; }
+.project-tags {display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tag-button, .tag-filter, .gallery-back {border:1px solid #b6bad3;border-radius:99px;background:#f3f2fb;color:#20264f;padding:7px 12px;font:12px var(--sans);cursor:pointer}
+.tag-button:hover,.tag-filter:hover,.tag-filter[aria-pressed="true"] {background:#20264f;color:#fff4bd;border-color:#20264f}
+.project-gallery {grid-column:1/-1}
+.gallery-bar {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
+.gallery-bar input {width:min(100%,260px);padding:10px 12px;border:1px solid #b6bad3;border-radius:12px;font:14px var(--sans)}
+.gallery-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.gallery-card {border:1px solid #d8d8e5;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0}
+.gallery-card .project-image {aspect-ratio:1.55;pointer-events:none}
+.gallery-card span {display:block;padding:10px 12px;font:600 14px var(--sans)}
+.gallery-empty {color:#57566e}
 </style>
 </head>
 <body>
@@ -355,7 +385,7 @@
   <div class="wrap">
     <header><a class="brand" href="#inicio">mi mundo<span>✳</span></a><nav aria-label="Navegación"><button data-open="proyectos">Proyectos</button><button data-open="sobre">Sobre mí</button><button data-open="contacto">Contacto</button></nav><div class="top-note"><i></i> Portfolio en construcción</div></header>
     <main id="inicio">
-      <div class="intro"><span class="eyebrow">✦ Mi starter pack creativo ✦</span><h1>Hola, soy <em>tu personaje.</em></h1><p>Un pequeño universo hecho de ideas, proyectos y cosas que me hacen ser yo.</p><span class="hint">Toca un objeto para abrir una página ↘</span></div>
+      <div class="intro"><span class="eyebrow">✦ Mi starter pack creativo ✦</span><h1>Magiuwu_</h1><p>Un pequeño universo hecho de ideas, proyectos y cosas que me hacen ser yo.</p><span class="hint">Toca un objeto para abrir una página ↘</span></div>
       <div class="pack" aria-label="Starter pack interactivo">
         <div class="pack-tab"></div><div class="pack-label"><b>STARTER<br>PACK</b><span>+ mi universo incluido +</span></div><div class="price-tag">EDICIÓN<strong>01 / ∞</strong></div>
         <div class="character-card">
@@ -383,7 +413,7 @@
       
     </main>
   </div>
-  <dialog id="page" aria-labelledby="page-title"><div class="page-head"><span class="tiny" id="page-kicker">PÁGINA 01</span><button class="close" aria-label="Cerrar página">×</button><h2 id="page-title">Mis proyectos</h2></div><div class="page-body"><p class="page-desc" id="page-desc"></p><div class="options" id="options"></div><div class="detail" id="detail" aria-live="polite"></div><div class="projects-layout" id="projects-layout" hidden><section class="carousel" id="project-carousel" aria-label="Galería de proyectos"><div class="carousel-window" id="carousel-window" aria-live="polite"></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-carousel="prev" aria-label="Imagen anterior">‹</button><div class="carousel-dots" id="carousel-dots" aria-label="Elegir imagen"></div><button class="carousel-arrow" type="button" data-carousel="next" aria-label="Imagen siguiente">›</button></div><p class="zoom-hint">Pulsa la imagen para ampliarla y usar el zoom</p></section><aside class="project-copy" id="project-copy" aria-live="polite"><span class="eyebrow">Texto de ejemplo</span><h3 id="project-copy-title">Ideas que toman forma</h3><p id="project-copy-text">Aquí puedes contar cómo nació este proyecto, qué te inspiró y qué parte disfrutaste más. Este texto es solo una muestra para ver cómo quedaría junto a la imagen.</p><p class="sample-note">Este espacio puede adaptarse a cada proyecto y a la historia que quieras compartir.</p></aside></div></div></dialog>
+  <dialog id="page" aria-labelledby="page-title"><div class="page-head"><span class="header-star" aria-hidden="true" style="left:19%;top:19%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:37%;top:68%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:54%;top:30%">&#10023;</span><span class="header-star" aria-hidden="true" style="left:73%;top:64%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:89%;top:20%">&#10023;</span><span class="tiny" id="page-kicker">PÁGINA 01</span><button class="close" aria-label="Cerrar página">×</button><h2 id="page-title">Mis proyectos</h2></div><div class="page-body"><p class="page-desc" id="page-desc"></p><div class="options" id="options"></div><div class="detail" id="detail" aria-live="polite"></div><div class="projects-layout" id="projects-layout" hidden><section class="carousel" id="project-carousel" aria-label="Galería de proyectos"><div class="carousel-window" id="carousel-window" aria-live="polite"></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-carousel="prev" aria-label="Imagen anterior">‹</button><div class="carousel-dots" id="carousel-dots" aria-label="Elegir imagen"></div><button class="carousel-arrow" type="button" data-carousel="next" aria-label="Imagen siguiente">›</button></div><p class="zoom-hint">Pulsa la imagen para ampliarla y usar el zoom</p></section><aside class="project-copy" id="project-copy" aria-live="polite"><h3 id="project-copy-title">Ideas que toman forma</h3><p id="project-copy-text">Aquí puedes contar cómo nació este proyecto, qué te inspiró y qué parte disfrutaste más. Este texto es solo una muestra para ver cómo quedaría junto a la imagen.</p><p class="sample-note">Este espacio puede adaptarse a cada proyecto y a la historia que quieras compartir.</p><div class="project-tags" id="project-tags" aria-label="Etiquetas del proyecto"></div></aside><section class="project-gallery" id="project-gallery" hidden aria-label="Galería por etiquetas"><div class="gallery-bar"><button type="button" class="gallery-back">Volver al proyecto</button><input id="gallery-search" type="search" placeholder="Buscar proyectos" aria-label="Buscar proyectos"></div><div class="gallery-bar" id="gallery-filters" aria-label="Filtrar por etiqueta"></div><div class="gallery-grid" id="gallery-grid"></div><p class="gallery-empty" id="gallery-empty" hidden>No hay proyectos con esos filtros.</p></section></div></div></dialog>
   <dialog id="image-zoom" class="image-zoom" aria-label="Imagen ampliada"><div class="zoom-toolbar"><div class="zoom-actions"><button class="zoom-control" type="button" data-zoom="out" aria-label="Alejar">−</button><output class="zoom-level" id="zoom-level">100%</output><button class="zoom-control" type="button" data-zoom="in" aria-label="Acercar">+</button><button class="zoom-control zoom-reset" type="button" data-zoom="reset">Restablecer</button></div><button class="zoom-close" type="button" aria-label="Cerrar imagen ampliada">×</button></div><div class="zoom-stage" id="zoom-stage"><div class="zoom-image-holder" id="zoom-image-holder"></div></div><p class="zoom-instructions">Arrastra la imagen con el ratón o el dedo para desplazarte cuando esté ampliada.</p></dialog>
   <script>
     const pages={
@@ -405,15 +435,87 @@
       {title:'Diseño para contar algo',text:'Composiciones que combinan formas, color y tipografía para comunicar una idea de manera clara y con personalidad.'},
       {title:'Proyectos que nacen jugando',text:'Experimentos personales, pruebas y ocurrencias que voy explorando por curiosidad. Aquí tienen su propio espacio para crecer.'}
     ];
+    const projectTags = [
+      ['Ilustración', 'Personajes', 'Digital'],
+      ['Diseño gráfico', 'Digital', 'Cartel'],
+      ['Personal', 'Experimental', 'Digital']
+    ];
+    const tagsContainer = document.querySelector('#project-tags');
+    const gallery = document.querySelector('#project-gallery');
+    const galleryFilters = document.querySelector('#gallery-filters');
+    const galleryGrid = document.querySelector('#gallery-grid');
+    const gallerySearch = document.querySelector('#gallery-search');
+    const galleryEmpty = document.querySelector('#gallery-empty');
+    let galleryTag = '';
+    function renderProjectTags() {
+      tagsContainer.replaceChildren();
+      projectTags[activeProjectSlide].forEach(tag => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'tag-button'; button.textContent = tag;
+        button.addEventListener('click', () => openGallery(tag));
+        tagsContainer.append(button);
+      });
+    }
+    function renderGallery() {
+      const tags = [...new Set(projectTags.flat())];
+      galleryFilters.replaceChildren();
+      ['Todas', ...tags].forEach(tag => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'tag-filter'; button.textContent = tag;
+        button.setAttribute('aria-pressed', String(tag === 'Todas' ? !galleryTag : galleryTag === tag));
+        button.addEventListener('click', () => { galleryTag = tag === 'Todas' ? '' : tag; renderGallery(); });
+        galleryFilters.append(button);
+      });
+      const query = gallerySearch.value.trim().toLocaleLowerCase('es');
+      galleryGrid.replaceChildren();
+      projectSlides.forEach((slide, index) => {
+        const searchText = [slide.title, projectCopySamples[index].title, ...projectTags[index]].join(' ').toLocaleLowerCase('es');
+        if ((galleryTag && !projectTags[index].includes(galleryTag)) || !searchText.includes(query)) return;
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'gallery-card';
+        card.innerHTML = slide.art + '<span></span>';
+        card.querySelector('span').textContent = slide.title;
+        card.addEventListener('click', () => { closeGallery(); selectProjectSlide(index); });
+        galleryGrid.append(card);
+      });
+      galleryEmpty.hidden = galleryGrid.children.length > 0;
+    }
+    function openGallery(tag) {
+      galleryTag = tag; gallerySearch.value = '';
+      projectCarousel.hidden = true; projectCopy.hidden = true; gallery.hidden = false;
+      renderGallery(); gallerySearch.focus();
+    }
+    function closeGallery() {
+      gallery.hidden = true; projectCarousel.hidden = false; projectCopy.hidden = false;
+    }
+    gallery.querySelector('.gallery-back').addEventListener('click', closeGallery);
+    gallerySearch.addEventListener('input', renderGallery);
     let activeProjectSlide=0;
     let copyChangeTimer;
     let zoomLevel=1,zoomedImage=null,panPointerId=null,panStartX=0,panStartY=0,panStartScrollX=0,panStartScrollY=0;
     function setImageZoom(level){zoomLevel=Math.min(3,Math.max(1,level));zoomStage.classList.toggle('can-pan',zoomLevel>1);if(!zoomedImage)return;const baseWidth=Math.min(window.innerWidth*.9,window.innerHeight*1.25,1320);zoomedImage.style.width=(baseWidth*zoomLevel)+'px';zoomLevelLabel.textContent=Math.round(zoomLevel*100)+'%'}
     function openImageZoom(){const source=carouselWindow.querySelector('.carousel-slide.is-active .project-image');if(!source)return;zoomedImage=source.cloneNode(true);zoomedImage.classList.add('zoomed-image');zoomImageHolder.replaceChildren(zoomedImage);zoomLevel=1;zoomDialog.showModal();requestAnimationFrame(()=>{setImageZoom(1);zoomStage.scrollTo(0,0)})}
     zoomDialog.querySelector('[data-zoom="in"]').addEventListener('click',()=>setImageZoom(zoomLevel+.5));zoomDialog.querySelector('[data-zoom="out"]').addEventListener('click',()=>setImageZoom(zoomLevel-.5));zoomDialog.querySelector('[data-zoom="reset"]').addEventListener('click',()=>{setImageZoom(1);zoomStage.scrollTo(0,0)});zoomDialog.querySelector('.zoom-close').addEventListener('click',()=>zoomDialog.close());zoomDialog.addEventListener('click',event=>{if(event.target===zoomDialog)zoomDialog.close()});zoomDialog.addEventListener('close',()=>{zoomImageHolder.replaceChildren();zoomedImage=null;zoomStage.classList.remove('can-pan','is-panning')});zoomStage.addEventListener('wheel',event=>{if(!event.ctrlKey)return;event.preventDefault();setImageZoom(zoomLevel+(event.deltaY<0?.25:-.25))},{passive:false});zoomStage.addEventListener('pointerdown',event=>{if(zoomLevel<=1||!event.target.closest('.zoomed-image'))return;panPointerId=event.pointerId;panStartX=event.clientX;panStartY=event.clientY;panStartScrollX=zoomStage.scrollLeft;panStartScrollY=zoomStage.scrollTop;zoomStage.classList.add('is-panning');zoomStage.setPointerCapture(event.pointerId);event.preventDefault()});zoomStage.addEventListener('pointermove',event=>{if(event.pointerId!==panPointerId)return;zoomStage.scrollLeft=panStartScrollX-(event.clientX-panStartX);zoomStage.scrollTop=panStartScrollY-(event.clientY-panStartY)});const stopImagePan=event=>{if(event.pointerId!==panPointerId)return;panPointerId=null;zoomStage.classList.remove('is-panning')};zoomStage.addEventListener('pointerup',stopImagePan);zoomStage.addEventListener('pointercancel',stopImagePan);zoomStage.addEventListener('lostpointercapture',stopImagePan);window.addEventListener('resize',()=>{if(zoomDialog.open)setImageZoom(zoomLevel)},{passive:true});
-    function selectProjectSlide(index){const nextIndex=(index+projectSlides.length)%projectSlides.length,changed=nextIndex!==activeProjectSlide;activeProjectSlide=nextIndex;carouselWindow.querySelectorAll('.carousel-slide').forEach((slide,i)=>{slide.classList.toggle('is-active',i===activeProjectSlide);slide.setAttribute('aria-hidden',String(i!==activeProjectSlide))});carouselDots.querySelectorAll('.carousel-dot').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===activeProjectSlide)));const updateCopy=()=>{const sample=projectCopySamples[activeProjectSlide];projectCopyTitle.textContent=sample.title;projectCopyText.textContent=sample.text;projectCopy.classList.remove('is-changing')};window.clearTimeout(copyChangeTimer);if(changed){projectCopy.classList.add('is-changing');copyChangeTimer=window.setTimeout(updateCopy,180)}else{updateCopy()}}
+    function selectProjectSlide(index){const nextIndex=(index+projectSlides.length)%projectSlides.length,changed=nextIndex!==activeProjectSlide;activeProjectSlide=nextIndex;carouselWindow.querySelectorAll('.carousel-slide').forEach((slide,i)=>{slide.classList.toggle('is-active',i===activeProjectSlide);slide.setAttribute('aria-hidden',String(i!==activeProjectSlide))});carouselDots.querySelectorAll('.carousel-dot').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===activeProjectSlide)));const updateCopy=()=>{const sample=projectCopySamples[activeProjectSlide];projectCopyTitle.textContent=sample.title;projectCopyText.textContent=sample.text;renderProjectTags();projectCopy.classList.remove('is-changing')};window.clearTimeout(copyChangeTimer);if(changed){projectCopy.classList.add('is-changing');copyChangeTimer=window.setTimeout(updateCopy,180)}else{updateCopy()}}
     function renderProjectCarousel(){carouselWindow.replaceChildren();carouselDots.replaceChildren();projectSlides.forEach((slide,index)=>{const card=document.createElement('article');card.className='carousel-slide';card.setAttribute('aria-hidden','true');card.innerHTML=`${slide.art}<div class="carousel-caption"><b>${slide.title}</b><span>${slide.tag}</span></div>`;carouselWindow.append(card);const dot=document.createElement('button');dot.className='carousel-dot';dot.type='button';dot.setAttribute('aria-label',`Ver imagen ${index+1}: ${slide.title}`);dot.setAttribute('aria-pressed','false');dot.addEventListener('click',()=>selectProjectSlide(index));carouselDots.append(dot)});selectProjectSlide(0)}
-    projectCarousel.addEventListener('click',event=>{if(event.target.closest('.project-image')){openImageZoom();return}const direction=event.target.closest('[data-carousel]')?.dataset.carousel;if(direction==='prev')selectProjectSlide(activeProjectSlide-1);if(direction==='next')selectProjectSlide(activeProjectSlide+1)});
+    projectCarousel.addEventListener('click',event=>{if(event.target.closest('.project-image')){if(!suppressImageClick)openImageZoom();return}const direction=event.target.closest('[data-carousel]')?.dataset.carousel;if(direction==='prev')selectProjectSlide(activeProjectSlide-1);if(direction==='next')selectProjectSlide(activeProjectSlide+1)});
+    let swipeStart = null;
+    let suppressImageClick = false;
+    carouselWindow.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) { swipeStart = null; return; }
+      swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+    carouselWindow.addEventListener('touchend', event => {
+      if (!swipeStart || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - swipeStart.x;
+      const dy = event.changedTouches[0].clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      suppressImageClick = true;
+      selectProjectSlide(activeProjectSlide + (dx < 0 ? 1 : -1));
+      setTimeout(() => { suppressImageClick = false; }, 500);
+    }, { passive: true });
+    carouselWindow.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
     const cloudPatterns=[...document.querySelectorAll('.cloud-pattern')];
     const cloudViewport=document.querySelector('.sky-backdrop'),cloudScreenGradient=document.querySelector('#cloud-screen-alpha'),cloudScreenIn=document.querySelector('#cloud-screen-in'),cloudScreenOut=document.querySelector('#cloud-screen-out');
     function updateCloudScreenFade(){const bounds=cloudViewport.getBoundingClientRect();if(!bounds.width||!bounds.height)return;const scale=Math.max(bounds.width/1440,bounds.height/900),visibleWidth=Math.min(1440,bounds.width/scale),start=(1440-visibleWidth)/2,end=start+visibleWidth,fade=Math.min(115,visibleWidth*.14),ratio=fade/visibleWidth;cloudScreenGradient.setAttribute('x1',String(start));cloudScreenGradient.setAttribute('x2',String(end));cloudScreenIn.setAttribute('offset',String(ratio));cloudScreenOut.setAttribute('offset',String(1-ratio))}
@@ -422,25 +524,9 @@
     const clearCloudHover=()=>cloudMeshes.forEach(layer=>layer.forEach(cloud=>{cloud.targetX=0;cloud.targetY=0}));
     function moveCloudFromPointer(event){if(event.pointerType==='touch')return;const covered=event.target?.closest?.('button,a,dialog,.intro,.bubble,.small-stamp,.bottom-note,.option');if(covered){clearCloudHover();return}const matrix=cloudSvg.getScreenCTM();if(!matrix){clearCloudHover();return}const point=cloudSvg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;const cursor=point.matrixTransform(matrix.inverse());let nearest=null,bestScore=1.12;cloudMeshes.forEach((layer,layerIndex)=>layer.forEach((cloud,cloudIndex)=>{const centerX=((cloud.x+255*cloud.scale+cloudOffsets[layerIndex]+cloud.moveX)%1440+1440)%1440,centerY=cloud.y+126*cloud.scale+cloud.moveY,dx=((cursor.x-centerX+2160)%1440)-720,dy=cursor.y-centerY,score=(dx/(245*cloud.scale))**2+(dy/(120*cloud.scale))**2;if(score<bestScore){bestScore=score;nearest={layerIndex,cloudIndex,dx,dy}}}));clearCloudHover();if(nearest){const cloud=cloudMeshes[nearest.layerIndex][nearest.cloudIndex],distance=Math.hypot(nearest.dx,nearest.dy)||1;cloud.targetX=distance===1&&nearest.dx===0&&nearest.dy===0?0:-nearest.dx/distance*17;cloud.targetY=distance===1&&nearest.dx===0&&nearest.dy===0?-12:-nearest.dy/distance*11}}
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&cloudPatterns.length){const motionStart=performance.now(),cloudDurations=cloudPatterns.map(pattern=>Number(pattern.dataset.duration));const driftClouds=now=>{const elapsed=now-motionStart;cloudPatterns.forEach((pattern,index)=>{const offset=(elapsed/cloudDurations[index]*1440)%1440;cloudOffsets[index]=offset;pattern.setAttribute('patternTransform','translate('+offset+' 0)');cloudMeshes[index].forEach(cloud=>{cloud.moveX+=(cloud.targetX-cloud.moveX)*.16;cloud.moveY+=(cloud.targetY-cloud.moveY)*.16;cloud.use.setAttribute('transform','translate('+(cloud.x+cloud.moveX)+' '+(cloud.y+cloud.moveY)+') scale('+cloud.scale+')')})});requestAnimationFrame(driftClouds)};requestAnimationFrame(driftClouds);document.addEventListener('pointermove',moveCloudFromPointer,{passive:true});window.addEventListener('blur',clearCloudHover);document.addEventListener('pointerout',event=>{if(!event.relatedTarget)clearCloudHover()})}
-    function openPage(key){const page=pages[key];if(!page)return;title.textContent=page.title;kicker.textContent=page.kicker;const showCarousel=key==='proyectos';dialog.classList.toggle('projects-open',showCarousel);desc.hidden=showCarousel;options.hidden=showCarousel;detail.hidden=showCarousel;projectsLayout.hidden=!showCarousel;if(showCarousel){renderProjectCarousel()}else{desc.textContent=page.desc;options.replaceChildren();page.options.forEach(([label,icon,text],index)=>{const button=document.createElement('button');button.className='option';button.type='button';button.setAttribute('aria-pressed','false');button.innerHTML=`<span>${label}</span><span>${icon}</span>`;button.addEventListener('click',()=>{options.querySelectorAll('.option').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');detail.innerHTML=`<b>Opción ${String(index+1).padStart(2,'0')}</b>${text}`});options.append(button)});detail.innerHTML='<b>Elige tu camino</b>Esta página irá tomando forma contigo.'}dialog.showModal()}
+    function openPage(key){const page=pages[key];if(!page)return;title.textContent=page.title;kicker.textContent=page.kicker;const showCarousel=key==='proyectos';dialog.classList.toggle('projects-open',showCarousel);desc.hidden=showCarousel;options.hidden=showCarousel;detail.hidden=showCarousel;projectsLayout.hidden=!showCarousel;if(showCarousel){closeGallery();renderProjectCarousel()}else{desc.textContent=page.desc;options.replaceChildren();page.options.forEach(([label,icon,text],index)=>{const button=document.createElement('button');button.className='option';button.type='button';button.setAttribute('aria-pressed','false');button.innerHTML=`<span>${label}</span><span>${icon}</span>`;button.addEventListener('click',()=>{options.querySelectorAll('.option').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');detail.innerHTML=`<b>Opción ${String(index+1).padStart(2,'0')}</b>${text}`});options.append(button)});detail.innerHTML='<b>Elige tu camino</b>Esta página irá tomando forma contigo.'}dialog.showModal()}
     document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.open)));
     document.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open&&!zoomDialog.open)dialog.close()});
   </script>
-
-<script>
-(() => {
-  const viewport = window.visualViewport;
-  const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)');
-  if (!viewport || !touchScreen.matches) return;
-  let zoomTimer;
-  viewport.addEventListener('resize', () => {
-    document.documentElement.classList.add('is-zooming');
-    clearTimeout(zoomTimer);
-    zoomTimer = setTimeout(() => {
-      document.documentElement.classList.remove('is-zooming');
-    }, 350);
-  }, { passive: true });
-})();
-</script>
 </body>
 </html>
