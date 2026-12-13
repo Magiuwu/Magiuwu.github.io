@@ -143,28 +143,31 @@
   top: 0;
   animation: arrival-spark-burst 1.6s ease-out 1.85s forwards;
 }
-.spark-arc-1 { --dx: -13vw; --dy: -29vh; }
-.spark-arc-2 { --dx:  12vw; --dy: -30vh; }
-.spark-arc-3 { --dx: -16vw; --dy:   1vh; }
-.spark-arc-4 { --dx:  15vw; --dy:   3vh; }
-.spark-arc-5 { --dx: -12vw; --dy:  32vh; }
-.spark-arc-6 { --dx:  10vw; --dy:  34vh; }
+/* Las chispas trazan arcos desde la cintura hacia los lados. */
+.spark-arc-1 { --dx: -15vw; --peak: -15vh; --end: -7vh; }
+.spark-arc-2 { --dx: -11vw; --peak: -23vh; --end: -17vh; }
+.spark-arc-3 { --dx: -5vw;  --peak: -29vh; --end: -25vh; }
+.spark-arc-4 { --dx:  5vw;  --peak: -29vh; --end: -25vh; }
+.spark-arc-5 { --dx:  11vw; --peak: -23vh; --end: -17vh; }
+.spark-arc-6 { --dx:  15vw; --peak: -15vh; --end: -7vh; }
 @keyframes arrival-spark-burst {
-  from {
+  0% {
     opacity: 1;
     transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
   }
   65% {
     opacity: 1;
-    transform: translate(calc(-50% + clamp(-175px, var(--dx) * .96, 175px)),
-                         calc(-50% + clamp(-300px, var(--dy) * .94, 300px)))
-               rotate(95deg) scale(1.08);
+    transform: translate(
+      calc(-50% + clamp(-185px, var(--dx) * .72, 185px)),
+      calc(-50% + clamp(-220px, var(--peak), 0px))
+    ) rotate(95deg) scale(1.08);
   }
-  to {
+  100% {
     opacity: 0;
-    transform: translate(calc(-50% + clamp(-205px, var(--dx) * 1.12, 205px)),
-                         calc(-50% + clamp(-300px, var(--dy) * .94, 300px) + clamp(14px, 3.4vh, 30px)))
-               rotate(160deg) scale(.85);
+    transform: translate(
+      calc(-50% + clamp(-230px, var(--dx), 230px)),
+      calc(-50% + clamp(-210px, var(--end), 0px))
+    ) rotate(160deg) scale(.85);
   }
 }
 @media (prefers-reduced-motion: reduce) { .spark-origin { display: none; } }
