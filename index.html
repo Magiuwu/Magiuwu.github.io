@@ -269,6 +269,17 @@
  .spiral-star { --star-size: clamp(22px, 3.5vw, 40px); }
  .arrival-spark { --star-size: clamp(48px, 6vw, 80px); }
 }
+
+@media (hover: none) and (pointer: coarse) {
+  .sky-art .cloud-drift-a, .sky-art .cloud-drift-b, .sky-art .cloud-drift-c {
+    filter: none;
+  }
+  .item .emoji { filter: drop-shadow(0 0 7px rgba(255,230,200,.65)); }
+  dialog::backdrop, .image-zoom::backdrop { backdrop-filter: none; }
+  html.is-zooming *, html.is-zooming *::before, html.is-zooming *::after {
+    animation-play-state: paused !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -415,5 +426,21 @@
     document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.open)));
     document.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open&&!zoomDialog.open)dialog.close()});
   </script>
+
+<script>
+(() => {
+  const viewport = window.visualViewport;
+  const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)');
+  if (!viewport || !touchScreen.matches) return;
+  let zoomTimer;
+  viewport.addEventListener('resize', () => {
+    document.documentElement.classList.add('is-zooming');
+    clearTimeout(zoomTimer);
+    zoomTimer = setTimeout(() => {
+      document.documentElement.classList.remove('is-zooming');
+    }, 350);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
