@@ -226,7 +226,7 @@
     }
 
     .intro h1 { font-size: clamp(34px, 4vw, 64px); }
-    #inicio .intro h1 { color: #fff; font-family: "VT323", monospace; font-weight: 400; font-size: clamp(58px, 6vw, 92px); letter-spacing: 0; }
+    #inicio .intro h1 { color: #fff; font-family: "VT323", monospace; font-weight: 400; font-size: clamp(58px, 9vw, 92px); letter-spacing: 0; }
     #inicio .intro h1 em { color: #a9ddff; }
     #inicio .pack {
       left: auto; margin: 0 auto; transform: none;
@@ -253,6 +253,22 @@
     .contact, .guestbook { --y: 51%; }
     .interests, .favorites { --y: 78%; }
     #inicio .item .emoji { font-size: clamp(32px, min(6vw, 10vh), 80px)!important; font-size: clamp(32px, min(9cqw, 12cqh), 80px)!important; }
+    /* Portada: escala con el área visible y conserva las proporciones. */
+    @media (min-width: 741px) {
+      #inicio { grid-template-columns: minmax(0, 29%) minmax(0, 71%); gap: 0; }
+      #inicio .intro { position: absolute; z-index: 4; left: clamp(28px, 4vw, 76px); top: clamp(72px, 11svh, 138px); width: min(29vw, 440px); padding: 0; margin: 0; align-self: auto; }
+      #inicio .intro h1 { font-size: clamp(72px, 8.5vw, 180px); line-height: .82; white-space: nowrap; }
+      #inicio .pack { grid-column: 2; height: min(94svh, 72vw); max-width: none; }
+      #inicio .character-card { width: 82%; height: 110%; }
+      #inicio .projects, #inicio .interests { --x: 13%; }
+      #inicio .about, #inicio .favorites { --x: 86%; }
+      #inicio .contact { --x: 11%; }
+      #inicio .guestbook { --x: 88%; }
+      #inicio .projects, #inicio .about { --y: 23%; }
+      #inicio .contact, #inicio .guestbook { --y: 50%; }
+      #inicio .interests, #inicio .favorites { --y: 76%; }
+      #inicio .item .emoji { font-size: clamp(44px, min(5vw, 9svh), 92px)!important; }
+    }
     @media (max-width: 540px), (max-width: 740px) and (orientation: portrait) {
       #inicio { grid-template-columns: 1fr; align-content: center; gap: 8px; }
       #inicio .intro { text-align: center; }
@@ -385,7 +401,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
   <div class="wrap">
     <header><a class="brand" href="#inicio">mi mundo<span>✳</span></a><nav aria-label="Navegación"><button data-open="proyectos">Proyectos</button><button data-open="sobre">Sobre mí</button><button data-open="contacto">Contacto</button></nav><div class="top-note"><i></i> Portfolio en construcción</div></header>
     <main id="inicio">
-      <div class="intro"><span class="eyebrow">✦ Mi starter pack creativo ✦</span><h1>Magiuwu_</h1><p>Un pequeño universo hecho de ideas, proyectos y cosas que me hacen ser yo.</p><span class="hint">Toca un objeto para abrir una página ↘</span></div>
+      <div class="intro"><span class="eyebrow">✦ Mi starter pack creativo ✦</span><h1>Magiuwu</h1><p>Un pequeño universo hecho de ideas, proyectos y cosas que me hacen ser yo.</p><span class="hint">Toca un objeto para abrir una página ↘</span></div>
       <div class="pack" aria-label="Starter pack interactivo">
         <div class="pack-tab"></div><div class="pack-label"><b>STARTER<br>PACK</b><span>+ mi universo incluido +</span></div><div class="price-tag">EDICIÓN<strong>01 / ∞</strong></div>
         <div class="character-card">
