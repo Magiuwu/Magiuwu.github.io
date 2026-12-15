@@ -250,6 +250,8 @@
   dialog#page.projects-open{position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);width:min(1120px,calc(100% - 32px));max-height:88vh}
   .projects-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:28px;align-items:start}.project-copy{padding:2px 10px 10px 26px;border-left:1px solid #e0e1ed;color:#30283b;transition:opacity .18s ease,transform .18s ease}.project-copy.is-changing{opacity:0;transform:translateY(7px)}.project-copy .eyebrow{display:block;margin-bottom:12px;color:#72799b;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}.project-copy h3{margin:0 0 14px;color:#20264f;font:700 29px/1.05 var(--serif);letter-spacing:-.035em}.project-copy p{margin:0;color:#57566e;font:14px/1.8 var(--sans)}.project-copy .sample-note{margin-top:22px;color:#85859c;font:10px/1.6 var(--mono);letter-spacing:.035em}
   .project-image{cursor:zoom-in}.zoom-hint{margin:9px 0 0;text-align:center;color:#85859c;font:9px var(--mono);letter-spacing:.04em}.image-zoom{width:min(96vw,1600px);max-width:96vw;max-height:96vh;padding:16px;border:1px solid #ffffff35;border-radius:20px;background:#151733;color:#fff;box-shadow:0 24px 80px #000b;overflow:hidden}.image-zoom::backdrop{background:#08091dcc;backdrop-filter:blur(8px)}.zoom-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}.zoom-actions{display:flex;align-items:center;gap:9px}.zoom-control,.zoom-close{min-width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer}.zoom-control:hover,.zoom-close:hover{background:#ffffff26}.zoom-level{min-width:52px;text-align:center;font:11px var(--mono);color:#e5e3f2}.zoom-reset{padding:0 12px;font:10px var(--mono);letter-spacing:.04em}.zoom-close{font-size:23px}.zoom-stage{width:100%;height:min(84vh,1000px);min-height:180px;overflow:auto;border-radius:12px;background:#101228}.zoom-image-holder{width:max-content;margin:0 auto;padding:10px 0}.zoomed-image{display:block;max-width:none;height:auto;border-radius:10px;cursor:default}.zoom-stage.can-pan .zoomed-image{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}.zoom-stage.is-panning,.zoom-stage.is-panning .zoomed-image{cursor:grabbing!important}.zoom-instructions{margin:10px 0 0;text-align:center;color:#c5c6db;font:10px var(--mono);letter-spacing:.035em}
+  #project-carousel .project-image.poster-portrait,.gallery-card .project-image.poster-portrait{object-fit:contain;background:#121329}
+  .zoomed-image.poster-portrait{aspect-ratio:auto;object-fit:contain}
   @keyframes carousel-arrive{from{opacity:.35;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
   @media(max-width:820px){dialog#page.projects-open{left:50%;width:calc(100% - 32px)}.projects-layout{grid-template-columns:1fr;gap:22px}.project-copy{padding:18px 4px 2px;border-left:0;border-top:1px solid #e0e1ed}.project-copy h3{font-size:25px}}
   @media(max-width:700px){dialog#page{width:calc(100% - 20px);max-height:90vh}.page-body{padding:16px}dialog#page.projects-open{left:50%;transform:translate(-50%,-50%);width:calc(100% - 20px);top:50%;max-height:90vh}.carousel-caption{padding:10px 12px}.carousel-caption b{font-size:15px}.carousel-arrow{width:32px;height:32px}}
@@ -440,7 +442,7 @@
     .concerns-layout { width: 100%; max-width: none; padding: clamp(20px, 3vw, 42px); box-sizing: border-box; }
     .concerns-layout h3 { margin: 0 0 24px; color: #20264f; font: 700 clamp(29px,3vw,42px)/1.1 var(--serif); }
     .concerns-layout p { width: 100%; max-width: 100%; margin: 0 0 20px; color: #57566e; font: clamp(16px, 1.15vw, 19px)/1.7 var(--sans); overflow-wrap: anywhere; }
-    .about-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(20px,3vw,42px); align-items: start; }
+    .about-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(20px,3vw,42px); align-items: start; }
     .about-portrait { margin: 0; }
     .about-portrait-placeholder { width: 100%; aspect-ratio: 4/3; display: grid; place-items: center; border: 1px solid #d8d8e5; border-radius: 16px; background: linear-gradient(145deg,#d9d4f1,#b7d8df); color: #55597a; text-align: center; font: 14px var(--mono); }
     .gallery-card .about-portrait-placeholder { aspect-ratio: 1.55; border: 0; border-radius: 0; padding: 10px; }
@@ -550,10 +552,24 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
   .ufo-score { position:fixed; z-index:30; left:var(--score-x); top:var(--score-y); transform:translate(-50%,-50%) rotate(-18deg); pointer-events:none; color:#fff4bd; font:clamp(25px,3vw,44px)/1 "VT323",monospace; white-space:nowrap; text-shadow:0 2px 0 #343469,0 0 16px #aee8ff; animation:score-pop 1.8s ease-out both; }
   .ufo-counter { position:fixed; z-index:10; bottom:clamp(12px,2.5vh,28px); left:clamp(14px,2.5vw,36px); color:#fff; font:clamp(22px,2.2vw,32px)/1 "VT323",monospace; text-shadow:0 2px 5px #111633,0 0 12px #aee8ff88; pointer-events:none; }
   .music-controls { position:fixed; z-index:11; bottom:clamp(12px,2.5vh,28px); right:clamp(14px,2.5vw,36px); display:flex; align-items:center; gap:9px; max-width:calc(100vw - 28px); padding:7px 10px; border:1px solid #d5ddff88; border-radius:20px; color:#fff; background:#171b3cbd; box-shadow:0 0 12px #aee8ff33; font:16px/1 "VT323",monospace; }
+
+/*CONTROLES MUSICA*/
+
   .music-controls button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:2px 4px; white-space:nowrap; }
   .music-controls button:focus-visible, .music-controls input:focus-visible { outline:2px solid #fff4bd; outline-offset:3px; }
   .music-controls input { width:clamp(80px,11vw,140px); accent-color:#b9dfff; cursor:pointer; }
   .music-controls output { min-width:30px; text-align:right; }
+
+/* TITULOS DE DENTRO*/ 
+
+  .work-navigation{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px;margin-bottom:8px}
+  .work-navigation h3{margin:0;min-width:0; text-align: center}
+
+
+  .work-navigation button{border:0;background:transparent;color:#20274f;cursor:pointer;font:12px var(--mono);padding:7px 2px;white-space:nowrap}
+  .work-navigation button:hover,.work-navigation button:focus-visible{color:#a84976;text-decoration:underline}
+  .work-navigation button:focus-visible{outline:2px solid #20274f;outline-offset:3px;border-radius:4px}
+  @media(max-width:700px){.work-navigation{gap:4px}.work-navigation button{font-size:11px}.work-navigation h3{font-size:24px}}
   /* El menú vive directamente bajo body para evitar los contextos de apilamiento de la ilustración. */
   body > .starter-menu { position:fixed; top:clamp(14px,3vh,38px); right:clamp(14px,3vw,60px); left:auto; margin:0; z-index:90; pointer-events:auto; }
   body > .starter-menu .starter-menu-panel { position:fixed; top:clamp(56px,calc(3vh + 42px),82px); right:clamp(14px,3vw,60px); left:auto; transform:none; width:min(220px,calc(100vw - 28px)); max-height:calc(100svh - 70px); overflow-y:auto; }
@@ -616,6 +632,61 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     dialog#page.projects-open .page-body { min-height: calc(min(760px, 86svh) - 85px); padding: 32px 38px 38px; }
   }
   .image-zoom .zoom-toolbar { padding: 6px 6px 0; }
+  #project-carousel .project-image.sculpture-portrait { width:100%; height:min(66vh,760px); aspect-ratio:auto; object-fit:contain; background:#121329; }
+  #project-carousel:has(.carousel-slide.is-active .sculpture-portrait) { width:min(100%, max(240px, 49.5vh), 570px); justify-self:center; }
+  @media(max-width:700px){#project-carousel .project-image.sculpture-portrait{height:min(62svh,650px)}}
+  /* La ventana de obras crece con su contenido hasta el espacio disponible. */
+  dialog#page.projects-open:has(#projects-layout:not([hidden])) {
+    position:fixed; top:50%; left:50%; right:auto; bottom:auto;
+    margin:0; transform:translate(-50%,-50%);
+    height:auto; max-height:none; overflow:visible;
+  }
+  dialog#page:has(#projects-layout:not([hidden])) .page-body {
+    min-height:0; padding:clamp(14px,2.4vw,36px) clamp(16px,3vw,40px) clamp(24px,3vw,42px);
+  }
+  dialog#page:has(#projects-layout:not([hidden])) .project-copy { padding-bottom:20px; }
+  #project-carousel .carousel-slide .project-image {
+    max-height:var(--work-image-limit, 55vh); object-fit:contain; background:#121329;
+  }
+  #project-carousel .carousel-slide .sculpture-portrait { height:var(--work-image-limit, 55vh); }
+  #project-carousel .carousel-controls { margin-top:12px; }
+  /* Esquinas de la ventana exterior. */
+  dialog#page {
+    border-radius:22px;
+  }
+  dialog#page.projects-open:has(#projects-layout:not([hidden])) {
+    overflow:hidden;
+  }
+  .video-preview {
+    position:relative; overflow:hidden; text-decoration:none;
+    display:grid; place-items:center; width:100%; aspect-ratio:16/9;
+    background:linear-gradient(145deg,#20264f,#121329); color:#fff;
+    font:600 16px var(--sans); cursor:pointer;
+  }
+  .video-preview img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .video-preview .play-symbol {
+    position:relative; display:grid; place-items:center; width:58px; height:58px;
+    border:1px solid #ffffff99; border-radius:50%; background:#20264fcc;
+  }
+  .video-preview:focus-visible { outline:3px solid #9edfff; outline-offset:-4px; }
+  #project-carousel .video-preview {
+    width:min(100%, calc(var(--work-image-limit, 55vh) * 1.7778));
+    margin-inline:auto; aspect-ratio:16/9;
+  }
+.style-artists .style-image:has(img) { padding:0; overflow:hidden; }
+  .style-artists .style-image img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+  .style-tag-list { position:absolute; left:60px; top:1px; display:flex; gap:4px; }
+  .style-image img, img.style-image { display:block; width:100%; height:100%; min-height:0; object-fit:contain; padding:0; }
+  .style-image:has(img) { padding:0; overflow:hidden; }
+  .style-artists .carousel-slide img { cursor:zoom-in; }
+  .style-artists .carousel-slide img:focus-visible { outline:3px solid #20264f; outline-offset:-4px; }
+  .zoomed-image { height:auto; max-width:none; }
+  .shared-gallery .gallery-card img.style-image { display:block; width:100%; height:auto; aspect-ratio:1.55; object-fit:contain; border:0; border-radius:0; padding:0; background:#121329; }
+  .shared-gallery .gallery-card .shared-card-caption { display:block; position:relative; }
+  .about-portrait-image { display:block; aspect-ratio:auto; height:auto; object-fit:contain; padding:0; }
+  .gallery-card .about-portrait-image { aspect-ratio:1.55; background:#121329; padding:0; }
 </style>
 </head>
 <body>
@@ -740,7 +811,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
       
     </main>
   </div>
-  <dialog id="page" aria-labelledby="page-title"><div class="page-head"><span class="header-star" aria-hidden="true" style="left:19%;top:19%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:37%;top:68%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:54%;top:30%">&#10023;</span><span class="header-star" aria-hidden="true" style="left:73%;top:64%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:89%;top:20%">&#10023;</span><span class="tiny" id="page-kicker">PÁGINA 01</span><button class="close" aria-label="Cerrar página">×</button><h2 id="page-title">Mis proyectos</h2></div><div class="page-body"><p class="page-desc" id="page-desc"></p><div class="options" id="options"></div><div class="detail" id="detail" aria-live="polite"></div><div class="projects-layout" id="projects-layout" hidden><section class="carousel" id="project-carousel" aria-label="Galería de proyectos"><div class="carousel-window" id="carousel-window" aria-live="polite"></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-carousel="prev" aria-label="Imagen anterior">‹</button><div class="carousel-dots" id="carousel-dots" aria-label="Elegir imagen"></div><button class="carousel-arrow" type="button" data-carousel="next" aria-label="Imagen siguiente">›</button></div><p class="zoom-hint">Pulsa la imagen para ampliarla y usar el zoom</p></section><aside class="project-copy" id="project-copy" aria-live="polite"><h3 id="project-copy-title">Ideas que toman forma</h3><p id="project-copy-text">Aquí puedes contar cómo nació este proyecto, qué te inspiró y qué parte disfrutaste más. Este texto es solo una muestra para ver cómo quedaría junto a la imagen.</p><p class="sample-note">Este espacio puede adaptarse a cada proyecto y a la historia que quieras compartir.</p><div class="project-tags" id="project-tags" aria-label="Etiquetas del proyecto"></div></aside><section class="project-gallery" id="project-gallery" hidden aria-label="Galería por etiquetas"><div class="gallery-bar"><button type="button" class="gallery-back">Volver al proyecto</button><input id="gallery-search" type="search" placeholder="Buscar proyectos" aria-label="Buscar proyectos"></div><div class="gallery-bar" id="gallery-filters" aria-label="Filtrar por etiqueta"></div><div class="gallery-grid" id="gallery-grid"></div><p class="gallery-empty" id="gallery-empty" hidden>No hay proyectos con esos filtros.</p></section></div></div></dialog>
+  <dialog id="page" aria-labelledby="page-title"><div class="page-head"><span class="header-star" aria-hidden="true" style="left:19%;top:19%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:37%;top:68%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:54%;top:30%">&#10023;</span><span class="header-star" aria-hidden="true" style="left:73%;top:64%">&#10022;</span><span class="header-star" aria-hidden="true" style="left:89%;top:20%">&#10023;</span><span class="tiny" id="page-kicker">PÁGINA 01</span><button class="close" aria-label="Cerrar página">×</button><h2 id="page-title">Mis proyectos</h2></div><div class="page-body"><p class="page-desc" id="page-desc"></p><div class="options" id="options"></div><div class="detail" id="detail" aria-live="polite"></div><div class="projects-layout" id="projects-layout" hidden><section class="carousel" id="project-carousel" aria-label="Galería de proyectos"><div class="carousel-window" id="carousel-window" aria-live="polite"></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-carousel="prev" aria-label="Imagen anterior">‹</button><div class="carousel-dots" id="carousel-dots" aria-label="Elegir imagen"></div><button class="carousel-arrow" type="button" data-carousel="next" aria-label="Imagen siguiente">›</button></div><p class="zoom-hint">Pulsa la imagen para ampliarla y usar el zoom</p></section><aside class="project-copy" id="project-copy" aria-live="polite"><h3 id="project-copy-title">Ideas que toman forma</h3><p id="project-copy-text">Aquí puedes contar cómo nació este proyecto, qué te inspiró y qué parte disfrutaste más. Este texto es solo una muestra para ver cómo quedaría junto a la imagen.</p><div class="project-tags" id="project-tags" aria-label="Etiquetas del proyecto"></div></aside><section class="project-gallery" id="project-gallery" hidden aria-label="Galería por etiquetas"><div class="gallery-bar"><button type="button" class="gallery-back">Volver al proyecto</button><input id="gallery-search" type="search" placeholder="Buscar proyectos" aria-label="Buscar proyectos"></div><div class="gallery-bar" id="gallery-filters" aria-label="Filtrar por etiqueta"></div><div class="gallery-grid" id="gallery-grid"></div><p class="gallery-empty" id="gallery-empty" hidden>No hay proyectos con esos filtros.</p></section></div></div></dialog>
   <dialog id="image-zoom" class="image-zoom" aria-label="Imagen ampliada"><div class="zoom-toolbar"><div class="zoom-actions"><button class="zoom-control" type="button" data-zoom="out" aria-label="Alejar">−</button><output class="zoom-level" id="zoom-level">100%</output><button class="zoom-control" type="button" data-zoom="in" aria-label="Acercar">+</button><button class="zoom-control zoom-reset" type="button" data-zoom="reset">Restablecer</button></div><button class="zoom-close" type="button" aria-label="Cerrar imagen ampliada">×</button></div><div class="zoom-stage" id="zoom-stage"><div class="zoom-image-holder" id="zoom-image-holder"></div></div><p class="zoom-instructions">Arrastra la imagen con el ratón o el dedo para desplazarte cuando esté ampliada.</p></dialog>
   <script>
     // Audio independiente del resto de la página: no depende de la galería ni del ovni.
@@ -813,32 +884,13 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     pages.inquietudes={...pages.favoritos,title:'Inquietudes'};
     pages.expandida={...pages.libro,title:'Creación expandida'};
     const dialog=document.querySelector('#page'),title=document.querySelector('#page-title'),kicker=document.querySelector('#page-kicker'),desc=document.querySelector('#page-desc'),options=document.querySelector('#options'),detail=document.querySelector('#detail'),projectCarousel=document.querySelector('#project-carousel'),projectsLayout=document.querySelector('#projects-layout'),carouselWindow=document.querySelector('#carousel-window'),carouselDots=document.querySelector('#carousel-dots'),projectCopy=document.querySelector('#project-copy'),projectCopyTitle=document.querySelector('#project-copy-title'),projectCopyText=document.querySelector('#project-copy-text'),zoomDialog=document.querySelector('#image-zoom'),zoomStage=document.querySelector('#zoom-stage'),zoomImageHolder=document.querySelector('#zoom-image-holder'),zoomLevelLabel=document.querySelector('#zoom-level');
-    const styleLayout=document.createElement('section');
-    styleLayout.className='style-layout';
-    styleLayout.hidden=true;
-    styleLayout.innerHTML='<div class="style-copy"><h3>Mi forma de mirar</h3><p>Este espacio está pensado para contar qué imágenes, ideas y artistas influyen en mi manera de crear.</p><p>Aquí podré hablar de los colores que me atraen, los temas a los que vuelvo y cómo esas referencias aparecen en mis proyectos.</p></div><div class="style-artists"><figure><div class="style-image">Imagen de un artista que me inspira</div><figcaption>Artista / obra 01</figcaption></figure><figure><div class="style-image">Otra referencia visual</div><figcaption>Artista / obra 02</figcaption></figure></div>';
-    styleLayout.querySelector('.style-artists').innerHTML='<div class="carousel-window"><div class="carousel-slide is-active"><div class="style-image">Imagen de un artista que me inspira</div></div><div class="carousel-slide"><div class="style-image">Otra referencia visual</div></div></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-style-direction="-1" aria-label="Imagen anterior">‹</button><div class="carousel-dots" aria-label="Elegir imagen"><button class="carousel-dot" type="button" aria-label="Ver imagen 1" aria-pressed="true"></button><button class="carousel-dot" type="button" aria-label="Ver imagen 2" aria-pressed="false"></button></div><button class="carousel-arrow" type="button" data-style-direction="1" aria-label="Imagen siguiente">›</button></div>';
-    styleLayout.querySelector('.style-artists').insertAdjacentHTML('beforeend','<button class="tag-button style-tag" type="button">Inspiración</button>');
-    styleLayout.querySelector('.carousel-controls').append(styleLayout.querySelector('.style-tag'));
-    const styleGallery=document.createElement('section');
-    styleGallery.className='style-gallery';styleGallery.hidden=true;
-    styleGallery.innerHTML='<button class="gallery-back" type="button">Volver a Estilo</button><div class="gallery-grid"></div>';
-    styleLayout.append(styleGallery);
-    const styleSlides=[...styleLayout.querySelectorAll('.carousel-slide')],styleDots=[...styleLayout.querySelectorAll('.carousel-dot')];
-    let activeStyleSlide=0;
-    function selectStyleSlide(index){activeStyleSlide=(index+styleSlides.length)%styleSlides.length;styleSlides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===activeStyleSlide);slide.setAttribute('aria-hidden',String(i!==activeStyleSlide))});styleDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===activeStyleSlide)))}
-    styleLayout.querySelectorAll('[data-style-direction]').forEach(button=>button.addEventListener('click',()=>selectStyleSlide(activeStyleSlide+Number(button.dataset.styleDirection))));
-    styleDots.forEach((dot,i)=>dot.addEventListener('click',()=>selectStyleSlide(i)));
-    styleLayout.querySelector('.style-tag').addEventListener('click',()=>openSharedGallery('Inspiración'));
-    styleGallery.querySelector('.gallery-back').addEventListener('click',()=>{styleGallery.hidden=true;styleLayout.querySelector('.style-copy').hidden=false;styleLayout.querySelector('.style-artists').hidden=false});
-    dialog.querySelector('.page-body').append(styleLayout);
     const concernsLayout=document.createElement('section');
     concernsLayout.className='concerns-layout';concernsLayout.hidden=true;
-    concernsLayout.innerHTML='<h3>Lo que me inquieta al crear</h3><p>Este espacio será para hablar de las preguntas, dudas e ideas que aparecen durante mi proceso creativo.</p><p>Aquí podré escribir sobre los temas que me preocupan, lo que me impulsa a experimentar y aquello que sigo intentando comprender a través de mis obras.</p>';
+
     dialog.querySelector('.page-body').append(concernsLayout);
     const aboutLayout=document.createElement('section');
     aboutLayout.className='about-layout';aboutLayout.hidden=true;
-    aboutLayout.innerHTML='<figure class="about-portrait"><div class="about-portrait-placeholder" role="img" aria-label="Espacio reservado para el retrato de Magiuwu">Aquí irá mi retrato</div><button class="tag-button about-tag" type="button">Magiuwu</button></figure><div class="about-copy"><h3>Sobre mí</h3><p>Este espacio será para presentarme y contar quién soy, qué hago y cómo llegué a mi manera de crear.</p><p>Aquí podré hablar de mi recorrido, mis intereses y de las ideas que dan forma a mis proyectos.</p></div>';
+    aboutLayout.innerHTML='<figure class="about-portrait"><img class="about-portrait-placeholder about-portrait-image" src="assets/RETRATO.png" alt="Retrato de Magiuwu"><button class="tag-button about-tag" type="button">Magiuwu</button></figure><div class="about-copy"></div>';
     dialog.querySelector('.page-body').append(aboutLayout);aboutLayout.querySelector('.about-tag').addEventListener('click',()=>openSharedGallery('Magiuwu'));
     const contactLayout=document.createElement('section');
     contactLayout.className='contact-layout';contactLayout.hidden=true;
@@ -857,48 +909,220 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     dialog.querySelector('.page-body').append(sharedGallery);
     let sharedTags=new Set();
     const sharedEntries=()=>[
-      ...digitalSlides.map((slide,i)=>({section:'proyectos',index:i,slide,copy:digitalCopySamples[i],tags:digitalTags[i]})),
-      ...expandedSlides.map((slide,i)=>({section:'expandida',index:i,slide,copy:expandedCopySamples[i],tags:expandedTags[i]})),
-      ...styleSlides.map((slide,i)=>({section:'estilo',index:i,slide:{title:`Inspiración ${i+1}`,art:slide.querySelector('.style-image').outerHTML},copy:{title:`Inspiración ${i+1}`},tags:['Inspiración']})),{section:'sobre',index:0,slide:{title:'Magiuwu',art:aboutLayout.querySelector('.about-portrait-placeholder').outerHTML},copy:{title:'Retrato'},tags:['Magiuwu']}
+      ...pdigi.flatMap((work,workIndex)=>work.slides.map((slide,photoIndex)=>({section:'proyectos',index:workIndex,photoIndex,slide,copy:work,tags:work.tags}))),
+      ...oexp.flatMap((work,workIndex)=>work.slides.map((slide,photoIndex)=>({section:'expandida',index:workIndex,photoIndex,slide,copy:work,tags:work.tags}))),
+      ...inquietudes.map((entry,i)=>({
+        section:'inquietudes',index:i,copy:entry,tags:[],
+        slide:{title:entry.title,art:''}
+      })),
+      ...estilo[0].slides.map((slide,i)=>({section:'estilo',index:i,slide,copy:estilo[0],tags:[...new Set([...estilo[0].tags,slide.tag].filter(Boolean))]})),{section:'sobre',index:0,slide:{title:'Magiuwu',art:aboutLayout.querySelector('.about-portrait-placeholder').outerHTML},copy:{title:'Retrato'},tags:['Magiuwu']}
     ];
     function renderSharedGallery(){
       const entries=sharedEntries(),filters=sharedGallery.querySelector('.shared-filters'),grid=sharedGallery.querySelector('.gallery-grid');
       filters.replaceChildren();['Todas',...new Set(entries.flatMap(entry=>entry.tags))].forEach(tag=>{const button=document.createElement('button');button.type='button';button.className='tag-filter';button.textContent=tag;button.setAttribute('aria-pressed',String(tag==='Todas'?sharedTags.size===0:sharedTags.has(tag)));button.addEventListener('click',()=>{if(tag==='Todas')sharedTags.clear();else if(sharedTags.has(tag))sharedTags.delete(tag);else sharedTags.add(tag);renderSharedGallery()});filters.append(button)});
       const query=sharedGallery.querySelector('input').value.trim().toLocaleLowerCase('es');grid.replaceChildren();
-      entries.filter(entry=>(sharedTags.size===0||[...sharedTags].every(tag=>entry.tags.includes(tag)))&&[entry.slide.title,entry.copy.title,entry.section,...entry.tags].join(' ').toLocaleLowerCase('es').includes(query)).forEach(entry=>{const card=document.createElement('button');card.type='button';card.className='gallery-card';card.innerHTML=entry.slide.art;const caption=document.createElement('div');caption.className='shared-card-caption';const name=document.createElement('strong');name.textContent=entry.slide.title;caption.append(name);entry.tags.forEach(label=>{const tag=document.createElement('span');tag.className='shared-card-tag';tag.textContent=label;caption.append(tag)});card.append(caption);card.addEventListener('click',()=>{dialog.close();openPage(entry.section);if(entry.section==='estilo')selectStyleSlide(entry.index);else if(entry.section!=='sobre')selectProjectSlide(entry.index)});grid.append(card)});
+      entries.filter(entry=>(sharedTags.size===0||[...sharedTags].every(tag=>entry.tags.includes(tag)))&&[entry.slide.title,entry.copy.title,entry.section,...entry.tags].join(' ').toLocaleLowerCase('es').includes(query)).forEach(entry=>{const card=document.createElement('button');card.type='button';card.className='gallery-card';card.innerHTML=galleryArtwork(entry.slide.art);const caption=document.createElement('div');caption.className='shared-card-caption';const name=document.createElement('strong');name.textContent=entry.slide.title;caption.append(name);entry.tags.forEach(label=>{const tag=document.createElement('span');tag.className='shared-card-tag';tag.textContent=label;caption.append(tag)});card.append(caption);card.addEventListener('click',()=>{dialog.close();openPage(entry.section);if(entry.section==='estilo')selectStyleSlide(entry.index);else if(entry.section!=='sobre' && entry.section!=='inquietudes'){selectWork(entry.index);selectProjectSlide(entry.photoIndex||0)}});grid.append(card)});
       sharedGallery.querySelector('.gallery-empty').hidden=grid.children.length>0;
     }
     function openSharedGallery(tag){sharedTags=new Set(tag?[tag]:[]);title.textContent='Galería';kicker.textContent='Explorar obras';sharedGallery.querySelector('input').value='';projectsLayout.hidden=true;styleLayout.hidden=true;aboutLayout.hidden=true;concernsLayout.hidden=true;contactLayout.hidden=true;desc.hidden=true;options.hidden=true;detail.hidden=true;sharedGallery.hidden=false;dialog.classList.add('projects-open');dialog.scrollTop=0;dialog.querySelector('.page-body').scrollTop=0;renderSharedGallery()}
     sharedGallery.querySelector('input').addEventListener('input',renderSharedGallery);
     sharedGallery.querySelector('.gallery-back').addEventListener('click',()=>{sharedGallery.hidden=true;dialog.close();openPage(currentSectionKey)});
-    const digitalSlides=[
-      {title:'Ilustración',tag:'Dibujos e ideas',art:`<svg class="project-image" viewBox="0 0 640 410" role="img" aria-label="Ilustración colorida de un cielo de fantasía"><defs><linearGradient id="art-sky" x2="0" y2="1"><stop stop-color="#b9c9f4"/><stop offset="1" stop-color="#f3d9e8"/></linearGradient></defs><rect width="640" height="410" fill="url(#art-sky)"/><circle cx="488" cy="92" r="47" fill="#fff2bd"/><circle cx="488" cy="92" r="65" fill="none" stroke="#fff8db" stroke-opacity=".6" stroke-width="2"/><path d="M0 285Q78 235 154 281T312 267T468 276T640 251V410H0Z" fill="#8394ce"/><path d="M0 326Q108 274 211 328T424 313T640 304V410H0Z" fill="#596ba8"/><path d="M-30 255q30-48 61 0 30-45 62 0 30-52 62 0 34-48 67 0v55H-30z" fill="#fff8f1"/><g fill="#fff8e9"><path d="m155 101 8 18 19 2-14 12 4 19-17-10-17 10 4-19-14-12 19-2z"/><path d="m345 62 6 13 14 2-10 9 3 14-13-7-12 7 3-14-10-9 14-2z"/><circle cx="95" cy="180" r="4"/><circle cx="405" cy="161" r="5"/><circle cx="564" cy="220" r="3"/></g><path d="M226 304q17-47 52-45 24-37 57-4 34-18 50 22 32 7 37 37H216z" fill="#f7effc" opacity=".9"/><path d="M232 316q58-18 117-1" fill="none" stroke="#ec9eb9" stroke-width="7" stroke-linecap="round"/></svg>`},
-      {title:'Diseño gráfico',tag:'Color y composición',art:`<svg class="project-image" viewBox="0 0 640 410" role="img" aria-label="Composición gráfica de formas geométricas y colores vivos"><rect width="640" height="410" fill="#f7e6d7"/><rect x="58" y="38" width="524" height="334" rx="8" fill="#fffbf3" transform="rotate(-3 320 205)"/><path d="M74 258 214 90l126 168z" fill="#ef7966"/><circle cx="421" cy="164" r="88" fill="#c7c7ee"/><path d="M351 278q68-97 139 0" fill="none" stroke="#26305f" stroke-width="20" stroke-linecap="round"/><rect x="102" y="287" width="151" height="15" rx="7" fill="#27305f"/><rect x="102" y="315" width="96" height="9" rx="4" fill="#9b93b8"/><path d="m484 75 13 27 30 4-22 20 6 29-27-15-26 15 5-29-21-20 29-4z" fill="#efd05b"/><path d="M278 85v46M255 108h46" stroke="#87cbbc" stroke-width="12" stroke-linecap="round"/><circle cx="495" cy="302" r="22" fill="#f4a8c0"/><circle cx="529" cy="302" r="9" fill="#ef7966"/></svg>`},
-      {title:'Proyectos personales',tag:'Pequeñas cosas',art:`<svg class="project-image" viewBox="0 0 640 410" role="img" aria-label="Disco compacto brillante con reflejos de colores"><defs><linearGradient id="disc-background" x2="0" y2="1"><stop stop-color="#d9f1e8"/><stop offset="1" stop-color="#b9dce6"/></linearGradient><radialGradient id="disc-face" cx="35%" cy="28%" r="78%"><stop stop-color="#fffaff"/><stop offset=".22" stop-color="#f3d9ee"/><stop offset=".42" stop-color="#cbbbec"/><stop offset=".61" stop-color="#f8e9c9"/><stop offset=".8" stop-color="#c2e6e2"/><stop offset="1" stop-color="#e4d8f6"/></radialGradient><linearGradient id="disc-glint" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="640" height="410" fill="url(#disc-background)"/><circle cx="320" cy="211" r="153" fill="#253058" opacity=".15"/><g transform="rotate(-12 320 198)"><circle cx="320" cy="194" r="145" fill="url(#disc-face)" stroke="#fff" stroke-width="8"/><circle cx="320" cy="194" r="126" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/><circle cx="320" cy="194" r="100" fill="none" stroke="#d5c9e8" stroke-opacity=".8" stroke-width="2"/><circle cx="320" cy="194" r="70" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M223 112a119 119 0 0 1 144-17" fill="none" stroke="url(#disc-glint)" stroke-width="15" stroke-linecap="round"/><circle cx="320" cy="194" r="31" fill="#fffaf4" stroke="#c2bdd8" stroke-width="3"/><circle cx="320" cy="194" r="10" fill="#b6c4df" stroke="#fff" stroke-width="3"/></g><g fill="#fff8e9"><path d="m126 91 8 18 19 2-14 12 4 19-17-10-17 10 4-19-14-12 19-2z"/><path d="m510 282 6 13 14 2-10 9 3 14-13-7-12 7 3-14-10-9 14-2z"/><circle cx="197" cy="302" r="4"/><circle cx="473" cy="108" r="5"/></g></svg>`}
+
+/*TEXTO DE LOS ITEMS*/
+
+    const pdigiTextos=[
+      {title:'Código rojo',text:'<br> Código rojo es un libro infantil donde, mediante un código creado jugando, un conjunto de alumnos frenan una agresión escolar.<br><br>El libro habla de Sofía, una estudiante de primero de primaria que tendrá que buscar la manera de vencer su miedo y frenar la agresión de su compañero de clase, Álex. El código consiste en que todos los niños salgan al patio con un objeto rojo y, al encontrarse una agresión o una injusticia, griten al aire "Código Rojo". <br><br> Al ser tratado como juego, los niños levantan esos objetos rojos y entre todos, se denuncia la agresión sin miedo. Con este libro, los niños aprenden a no tener miedo y a tener ese valor de actuar frente al bullying.'},
+      {title:'Creación de personajes',text:'<br> Me dedico también a la creación de personajes en distintos formatos y mundos, sobretodo los mundos fantásticos ambientados en criaturas mágicas. <br><br> En el carrusel de imágenes, puedes ver distintas ilustraciones realizadas en el último año.'},
+      {title:'Cartelería',text:'<br> También he realizado distintos tipos de cartelería tanto remunerados como no remunerados. <br><br> En esta sección, encontrareis algunos de mis trabajos más destacables de estos últimos años en el ámbito de la cartelería.'}
     ];
-    const digitalCopySamples=[
-      {title:'Un cielo hecho de ideas',text:'Personajes, paisajes y pequeños mundos ilustrados con colores suaves. Cada dibujo empieza con un boceto y termina convertido en una historia propia.'},
-      {title:'Diseño para contar algo',text:'Composiciones que combinan formas, color y tipografía para comunicar una idea de manera clara y con personalidad.'},
-      {title:'Proyectos que nacen jugando',text:'Experimentos personales, pruebas y ocurrencias que voy explorando por curiosidad. Aquí tienen su propio espacio para crecer.'}
-    ];
-    const digitalTags = [
+    const pdigiEtiquetas = [
       ['Ilustración', 'Personajes', 'Digital'],
-      ['Diseño gráfico', 'Digital', 'Cartel'],
-      ['Personal', 'Experimental', 'Digital']
+      ['Ilustración', 'Digital', 'Personajes', 'Feminidad'],
+      ['Ilustración', 'Cartel', 'Digital'],
+
     ];
-    // Cada sección mantiene su propio contenido. Sustituye estas muestras por tus imágenes y textos.
-    const expandedSlides=[
-      {title:'Obra expandida 01',tag:'Otro soporte',art:'<div class="project-image expanded-placeholder" role="img" aria-label="Espacio para la primera obra"><span>Tu obra aquí</span></div>'},
-      {title:'Obra expandida 02',tag:'Proceso',art:'<div class="project-image expanded-placeholder" role="img" aria-label="Espacio para la segunda obra"><span>Otra obra aquí</span></div>'}
+    const oexpTextos=[
+      {title:'Aphrodite.',text:'<br>Esta obra se crea como una alegoría visual sobre la caída de la vanidad  y la metamorfosis hacia la humanidad. A través de la figura de una Afrodita fragmentada, la escultura explora la fragilidad de esos cuerpos que, bajo la tiranía de la perfección, terminan por quebrarse bajo el peso de su propia vanidad. El torso, revestido con la delicada iconografía de los jarrones chinos, funciona como una analogía de una belleza interior que es, paradójicamente, una fachada rígida y vítrea: un ideal tan valioso como quebradizo.<br><br>Sin embargo, el verdadero corazón de la pieza reside en su fractura. Del susurro de la porcelana rota emerge una piel humana de oro, un interior que reluce no por una procedencia mística, sino por su estremecimiento orgánico. Este oro es la materialización del castigo de la humanidad; una carne sensible que, al quedar expuesta, ya no desborda orgullo, sino la profunda y silente vergüenza de verse vulnerable. Las manos que rodean y tapan la figura actúan como un coro de gestos defensivos, un intento desesperado de velar esa nueva naturaleza humana ante la mirada del espectador. Finalmente, la obra se asienta sobre un lago de flores, un entorno terrenal que despoja a la diosa de su pedestal olímpico y la transporta a un lugar íntimo, su lago predilecto.<br><br>Así, la escultura se convierte en una invitación a reconocer que la verdadera luz es aquella que es válida y humana, esta surge precisamente en el punto exacto donde nos permitimos rompernos y quebrarnos. Esta obra es el testimonio de que la perfección no es una coraza eterna, sino un cristal en tensión: un recordatorio de que inclusive el cuerpo más "perfecto" es capaz de fragmentarse como cualquier otro, el interior demuestra que nuestra mayor verdad no reside en la invulnerabilidad, sino en la belleza de la grieta.'},
+      {title:'Ilustraciones varias',text:'<br> Aquí tengo varias ilustraciones hechas en papel con acrílico y lápiz. <br><br>En estas ilustraciones como en el digital, hago mis propios personajes o rediseño en mi estilo personal personajes ya existentes de sagas de Videojuegos, Series o películas de mi gusto.'},
+         {title:'Femme Fatal',text:'<br> La serie nace del interés por observar el machismo cotidiano a través del lenguaje. Parte de frases y comentarios que están socialmente normalizados y que, durante años, se han utilizado para juzgar, controlar o invalidar a las mujeres. A partir de ahí, el trabajo propone cambiar el sentido de esas palabras: lo que antes funcionaba como un límite se convierte en una posibilidad, en una forma de fuerza. Cada obra comienza con la frase “La mujer…”, seguida de un verbo que resume una acción concreta y una carga simbólica. Esta repetición no es casual, sino que sitúa el lenguaje como eje principal del proyecto, poniendo en evidencia cómo las palabras construyen identidades, pero también cómo pueden ser cuestionadas y transformadas.<br><br>El punto de partida de la serie es una mirada feminista del lenguaje y de la experiencia femenina. Se centra en cómo los comentarios machistas del día a día actúan como una forma de violencia simbólica, marcando roles, juicios y límites sobre el cuerpo y las emociones de las mujeres. El trabajo parte de mi propia experiencia: no se trata de una observación externa, sino de una mirada desde dentro, desde quien ha recibido esos comentarios, tanto en tono de broma como de manera seria, especialmente sobre el cuerpo o la forma de expresar emociones. La motivación para realizar esta serie se articula en tres niveles: personal, artístico y político. En lo personal, surge de comentarios que yo misma he vivido y que quise afrontar desde la pintura, intentando darles la vuelta y encontrar en ellos algo positivo. A través de este proceso, busco transformar esas experiencias en aprendizaje y fortaleza. '},
+         {title:'Fotografía',text:'<br> También tengo gusto por la fotografía, sobretodo la dramática. <br> Aquí hay distintas fotografías de distintas series que hablan desde el consumismo a el autorretrato artístico.'},
+          {title:'Videoarte',text:'<br> Tengo dos piezas artísticas de videoarte. <br><br> La primera, Y0U7UB3_2015.mp4 la cual explora la nostalgia asociada a la cultura de internet y a la denominada “edad dorada” de YouTube durante los años 2015. A través de archivos audiovisuales y una narración autobiográfica, la pieza reflexiona sobre cómo los espacios digitales y los contenidos consumidos durante la adolescencia terminan formando parte de la identidad personal. La obra plantea internet como un archivo emocional y generacional, reivindicando aquellas experiencias digitales que han contribuido a construir la memoria y la personalidad contemporánea. <br><br> Con Lorah Hamparte hemos querido plantear una crítica al mundo del arte contemporáneo utilizando el humor, la exageración y la parodia como herramientas principales. A través de la figura de una artista fracasada hemos construido un personaje que reúne algunos de los clichés y estereotipos que queríamos cuestionar, como el egocentrismo, la pretensión de genialidad o la importancia de justificar cualquier creación artística mediante un discurso. La elección del formato de falso documental nos ha permitido presentar estas situaciones de una manera más cercana y cómica, jugando con la diferencia entre lo que el personaje piensa de sí mismo y lo que realmente transmite. De esta forma, hemos podido abordar el concepto de Hamparte y algunas de sus críticas al arte contemporáneo sin recurrir a una explicación teórica, sino trasladándolas a situaciones absurdas y exageradas. Este vídeo es una colaboración con la artista Eeris y Nerea Luengo. '}
     ];
-    const expandedCopySamples=[
-      {title:'Primera obra',text:'Aquí podrás contar la idea, el soporte y el proceso de esta obra.'},
-      {title:'Segunda obra',text:'Un espacio independiente para describir otra pieza de creación expandida.'}
+    const oexpEtiquetas=[
+    ['Escultura','Cuerpo', 'Feminidad'],
+    ['Ilustración','Tradicional'],
+    ['Óleo','Feminidad', 'Tradicional'],
+        ['Fotografía'],
+        ['Videoarte'],
     ];
-    const expandedTags=[['Creación expandida','Obra'],['Creación expandida','Proceso']];
-    let projectSlides=digitalSlides,projectCopySamples=digitalCopySamples,projectTags=digitalTags;
+  const inquietudesTextos = [
+      {title:'¿Qué clase de obra propongo?', text:'<br> Propongo un estilo de ilustración característico de libros infantiles, colores vivos y delineados con textura lápiz digital. <br><br> De obra propia, suelo explorar la feminidad mediante el cuerpo de la mujer, la delicadeza, el quiebre y el significado de ser mujer. Muchas de mis obras son sarcásticas con respecto a la mujer pero otras te hacen reflexionar sobre los estándares que, como mujeres, tenemos que supuestamente cumplir diariamente.'}
+    ];
+
+    const inquietudes = inquietudesTextos;
+    const estiloTextos = [
+      {title:'Mi forma de crear', text:'<br> Mi estilo es algo que me ha costado encontrar durante años. <br><br> Siempre me he guiado e inspirado por artistas como Luztapiaart e itsLopez. Ambas españolas, son mis máximos referentes a dia de hoy y toda mi vida he querido que mi estilo se viese tan bien como estas artistas. <br><br>Considero que actualmente mi estilo es una mezcla de todo lo que he aprendido de estas artistas (como de otros como Estudio Katastrófico o Gemma Vadillo), sobretodo la forma de tratar el color y el delineado de mis más recientes obras y de llevar toda una vida viendo películas de Disney, me gusta la frescura que tiene el estilo 2D de este estudio.'}
+    ];
+    const estiloEtiquetas = [
+      ['Inspiración','Digital']
+    ];
+       const sobreMiTextos = [
+      {title:"¿Quién soy?", text:"<br>Mi nombre artístico es Magiuwu pero en realidad me llamo Inés Donate Álvarez y nací en Alicante en Diciembre de 2001. <br><br>Desde pequeña siempre he tenido un lápiz en la mano y he tenido esa ilusión por comerme el mundo. Siempre me ha interesado el estilo cartoon y el anime por lo que decidí fusionarlos juntos para formar el mio propio. <br><br>Principalmente me dedico a la ilustración ya sea de libros, cartas, juegos o lo que sea y me encantaría colaborar con escritores que necesiten ilustraciones o con editoriales, estoy abierta a todo. <br><br>Si tienes algún proyecto en mente, escríbeme un mail o contáctame en mis redes sociales, seguro que me encantaría hacer algo en conjunto."}
+    ];
+     // IMÁGENES 
+     
+
+    const aboutCopy=aboutLayout.querySelector('.about-copy');
+    const aboutHeading=document.createElement('h3');
+    aboutHeading.textContent=sobreMiTextos[0].title;
+    aboutCopy.append(aboutHeading);
+    aboutCopy.insertAdjacentHTML('beforeend',sobreMiTextos[0].text);
+    const pdigi=pdigiTextos.map((copy,i)=>({title:copy.title,text:copy.text,tags:pdigiEtiquetas[i],slides:[]}));
+    pdigi[0].slides = [
+  {title:'Página de muestra.', tag:'Código rojo', art:'<img class="project-image" src="assets/PDigi/CR-1.jpg" alt="Página de muestra.">'},
+  {title:'Página de muestra.', tag:'Código rojo', art:'<img class="project-image" src="assets/PDigi/CR-2.jpg" alt="Página de muestra.">'},
+  {title:'Página de muestra.', tag:'Código rojo', art:'<img class="project-image" src="assets/PDigi/CR-3.jpg" alt="Página de muestra.">'},
+  {title:'Instalación.', tag:'Código rojo', art:'<img class="project-image" src="assets/PDigi/CR-4.jpg" alt="Instalación.">'}
+];
+  pdigi[1].slides = [
+  {title:'Bangflow', tag:'Academia mágica.', art:'<img class="project-image" src="assets/PDigi/IP-1.png" alt="Academia mágica.">'},
+  {title:'Princesa Zelda.', tag:'Fan-art The legend of Zelda.', art:'<img class="project-image" src="assets/PDigi/IP-2.PNG" alt="Fan-art The legend of Zelda.">'},
+  {title:'Hada en el bosque.', tag:'Mundo fantástico.', art:'<img class="project-image" src="assets/PDigi/IP-3.png" alt="Mundo fantástico.">'},
+];
+  pdigi[2].slides = [
+  {title:'Chiringuito de Borizu.', tag:'Logotipo para el Chiringuito de Borizu - Asturias.', art:'<img class="project-image" src="assets/PDigi/C-1.jpg" alt="Logotipo para el Chiringuito de Borizu -  Asturias.">'},
+  {title:'Cambio climático.', tag:'Cartel social contra el cambio climático.', art:'<img class="project-image poster-portrait" src="assets/PDigi/C-2.png" alt="Cartel social contra el cambio climático.">'},
+  {title:'Vivienda', tag:'Cartel social contra la problemática de la vivienda.', art:'<img class="project-image poster-portrait" src="assets/PDigi/C-3.png" alt="Cartel social contra la problemática de la vivienda.">'},
+  {title:'Contenders - 2025', tag:'Cartel promocional para el equipo femenino de Melilla Titans.', art:'<img class="project-image poster-portrait" src="assets/PDigi/C-4.jpg" alt="Cartel promocional para el equipo femenino de Melilla Titans.">'}
+];
+
+
+    const oexp=oexpTextos.map((copy,i)=>({title:copy.title,text:copy.text,tags:oexpEtiquetas[i],slides:[]}));
+    oexp[0].slides = [
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-1.jpg" alt="Aphrodite, vista 1">'},
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-2.jpg" alt="Aphrodite, vista 2">'},
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-3.jpg" alt="Aphrodite, vista 3">'},
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-4.jpg" alt="Aphrodite, vista 4">'},
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-5.jpg" alt="Aphrodite, vista 5">'},
+      {title:'Aphrodite.',tag:'Vistas de la escultura.',art:'<img class="project-image poster-portrait sculpture-portrait" src="assets/OExp/A-6.jpg" alt="Aphrodite, vista 6">'}
+    ];
+    oexp[1].slides = [
+      {title:'Billie Eilish.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-1.jpg" alt="Ilustración tradicional, vista 1">'},
+      {title:'Bloom.',tag:'Ilustración tradicional.',art:'<img class="project-image poster-portrait" src="assets/OExp/IV-2.JPG" alt="Ilustración tradicional, vista 2">'},
+      {title:'Paisaje nevado.',tag:'Ilustración tradicional.',art:'<img class="project-image poster-portrait" src="assets/OExp/IV-3.JPG" alt="Ilustración tradicional, vista 3">'},
+      {title:'Cielo estrellado.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-4.JPG" alt="Ilustración tradicional, vista 4">'},
+      {title:'Garnet (Boceto).',tag:'Ilustración tradicional.',art:'<img class="project-image poster-portrait" src="assets/OExp/IV-5.JPG" alt="Ilustración tradicional, vista 5">'},
+      {title:'Limones.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-6.JPG" alt="Ilustración tradicional, vista 6">'},
+      {title:'Caterpie.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-7.JPG" alt="Ilustración tradicional, vista 7">'},
+      {title:'Princesa Zelda.',tag:'Ilustración tradicional.',art:'<img class="project-image poster-portrait" src="assets/OExp/IV-8.JPG" alt="Ilustración tradicional, vista 8">'},
+      {title:'Skyloft.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-9.JPG" alt="Ilustración tradicional, vista 9">'},
+      {title:'Flora.',tag:'Ilustración tradicional.',art:'<img class="project-image poster-portrait" src="assets/OExp/IV-10.JPG" alt="Ilustración tradicional, vista 10">'},
+      {title:'Bengala.',tag:'Ilustración tradicional.',art:'<img class="project-image" src="assets/OExp/IV-11.JPG" alt="Ilustración tradicional, vista 11">'}
+    ];
+    oexp[2].slides = [
+      {title:'Femme Fatal.',tag:'Óleo',art:'<img class="project-image" src="assets/OExp/FF-1.JPG" alt="Femme Fatal, obra 1">'},
+      {title:'Femme Fatal.',tag:'Óleo',art:'<img class="project-image poster-portrait" src="assets/OExp/FF-2.JPG" alt="Femme Fatal, obra 2">'}
+    ];
+    oexp[3].slides = [
+      {title:'Cielo nocturno.',tag:'',art:'<img class="project-image" src="assets/OExp/FT (1).JPG" alt="FT, vista 1">'},
+      {title:'Cielo nocturno.',tag:'',art:'<img class="project-image" src="assets/OExp/FT (2).JPG" alt="FT, vista 2">'},
+      {title:'Consumismo.',tag:'',art:'<img class="project-image" src="assets/OExp/FT (3).jpg" alt="FT, vista 3">'},
+      {title:'Suicidio.',tag:'',art:'<img class="project-image" src="assets/OExp/FT (4).jpg" alt="FT, vista 4">'},
+      {title:'La ola de Kanagawa.',tag:'',art:'<img class="project-image poster-portrait" src="assets/OExp/FT (5).jpg" alt="FT, vista 5">'},
+      {title:'Autumn Rhythm.',tag:'',art:'<img class="project-image poster-portrait" src="assets/OExp/FT (6).jpg" alt="FT, vista 6">'},
+      {title:'Autorretrato subjetivo.',tag:'',art:'<img class="project-image" src="assets/OExp/FT (7).png" alt="FT, vista 7">'}
+    ];
+    
+    oexp[4].slides = [
+      {title:'Y0U7UB3_2015.mp4',tag:'Videoarte',art:'<a class="video-preview" href="https://www.youtube.com/watch?v=Gnz8OwcSTak" target="_blank" rel="noopener noreferrer" aria-label="Abrir primer vídeo en YouTube"><img src="https://i.ytimg.com/vi/Gnz8OwcSTak/hqdefault.jpg" alt="Miniatura del primer vídeo" loading="lazy"><span class="play-symbol" aria-hidden="true">&#9654;</span></a>'},
+      {title:'Lorah Hamparte',tag:'Videoarte',art:'<a class="video-preview" href="https://www.youtube.com/watch?v=3DSD1B6Z-Ek" target="_blank" rel="noopener noreferrer" aria-label="Abrir segundo vídeo en YouTube"><img src="https://i.ytimg.com/vi/3DSD1B6Z-Ek/hqdefault.jpg" alt="Miniatura del segundo vídeo" loading="lazy"><span class="play-symbol" aria-hidden="true">&#9654;</span></a>'}
+    ];
+   const estilo = estiloTextos.map((copy,i)=>({
+      title:copy.title, text:copy.text, tags:estiloEtiquetas[i], slides:[]
+    }));
+    estilo[0].slides = [
+      {title:'Luztapiaart', tag:'', art:'<img class="style-image" src="assets/Esti/IN1.png" alt="Luztapiaart">'},
+      {title:'itsLopez', tag:'Inspiración', art:'<img class="style-image" src="assets/Esti/IN2.png" alt="itsLopez">'}
+    ];
+
+    inquietudes.forEach(entry=>{
+      const article=document.createElement('article');
+      const heading=document.createElement('h3');
+      heading.textContent=entry.title;
+      article.append(heading);
+      article.insertAdjacentHTML('beforeend',entry.text);
+      concernsLayout.append(article);
+    });
+    const styleLayout=document.createElement('section');
+    styleLayout.className='style-layout';
+    styleLayout.hidden=true;
+    styleLayout.innerHTML='<div class="style-copy"></div><div class="style-artists"><div class="carousel-window"></div><div class="carousel-controls"><button class="carousel-arrow" type="button" data-style-direction="-1" aria-label="Imagen anterior">&lt;</button><div class="carousel-dots" aria-label="Elegir imagen"></div><button class="carousel-arrow" type="button" data-style-direction="1" aria-label="Imagen siguiente">&gt;</button></div></div>';
+    const styleCopy=styleLayout.querySelector('.style-copy');
+    const styleHeading=document.createElement('h3');
+    styleHeading.textContent=estilo[0].title;
+    styleCopy.append(styleHeading);
+    styleCopy.insertAdjacentHTML('beforeend',estilo[0].text);
+    const styleWindow=styleLayout.querySelector('.carousel-window');
+    const styleDotContainer=styleLayout.querySelector('.carousel-dots');
+    estilo[0].slides.forEach((photo,i)=>{
+      const slide=document.createElement('div');
+      slide.className='carousel-slide';
+      slide.innerHTML=photo.art;
+      styleWindow.append(slide);
+      const dot=document.createElement('button');
+      dot.type='button';dot.className='carousel-dot';
+      dot.setAttribute('aria-label','Ver '+photo.title);
+      styleDotContainer.append(dot);
+    });
+    styleWindow.querySelectorAll('img').forEach(image=>{
+      image.tabIndex=0;
+      image.setAttribute('role','button');
+      image.setAttribute('aria-label','Ampliar '+(image.alt||'imagen'));
+    });
+    styleWindow.addEventListener('click',event=>{
+      const image=event.target.closest('img');
+      if(image && image.closest('.is-active'))openImageZoom(image);
+    });
+    styleWindow.addEventListener('keydown',event=>{
+      const image=event.target.closest('img');
+      if(image && image.closest('.is-active') && (event.key==='Enter'||event.key===' ')){
+        event.preventDefault();openImageZoom(image);
+      }
+    });
+    const styleTagList=document.createElement('div');
+    styleTagList.className='style-tag-list';
+    estilo[0].tags.forEach(tag=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='tag-button';button.textContent=tag;
+      button.addEventListener('click',()=>openSharedGallery(tag));
+      styleTagList.append(button);
+    });
+    styleLayout.querySelector('.carousel-controls').append(styleTagList);
+    const styleGallery=document.createElement('section');
+    styleGallery.className='style-gallery';styleGallery.hidden=true;
+    styleGallery.innerHTML='<button class="gallery-back" type="button">Volver a Estilo</button><div class="gallery-grid"></div>';
+    styleLayout.append(styleGallery);
+    const styleSlides=[...styleLayout.querySelectorAll('.carousel-slide')],styleDots=[...styleLayout.querySelectorAll('.carousel-dot')];
+    let activeStyleSlide=0;
+    function selectStyleSlide(index){
+      activeStyleSlide=(index+styleSlides.length)%styleSlides.length;
+      styleSlides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===activeStyleSlide);slide.setAttribute('aria-hidden',String(i!==activeStyleSlide))});
+      styleDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===activeStyleSlide)));
+    }
+    styleLayout.querySelectorAll('[data-style-direction]').forEach(button=>button.addEventListener('click',()=>selectStyleSlide(activeStyleSlide+Number(button.dataset.styleDirection))));
+    styleDots.forEach((dot,i)=>dot.addEventListener('click',()=>selectStyleSlide(i)));
+    selectStyleSlide(0);
+    styleGallery.querySelector('.gallery-back').addEventListener('click',()=>{styleGallery.hidden=true;styleCopy.hidden=false;styleLayout.querySelector('.style-artists').hidden=false});
+    dialog.querySelector('.page-body').append(styleLayout);
+    let projectWorks=pdigi,activeWorkIndex=0,projectSlides=pdigi[0].slides,projectCopySamples=pdigiTextos,projectTags=pdigiEtiquetas;
     let currentSectionKey='proyectos';
     const tagsContainer = document.querySelector('#project-tags');
+    const workNavigation=document.createElement('div');workNavigation.className='work-navigation';
+    const previousWork=document.createElement('button');previousWork.type='button';previousWork.textContent='◀ Anterior';previousWork.setAttribute('aria-label','Obra anterior');
+    const nextWork=document.createElement('button');nextWork.type='button';nextWork.textContent='Siguiente ▶';nextWork.setAttribute('aria-label','Siguiente obra');
+    projectCopyTitle.before(workNavigation);workNavigation.append(previousWork,projectCopyTitle,nextWork);
+    previousWork.addEventListener('click',()=>selectWork(activeWorkIndex-1));
+    nextWork.addEventListener('click',()=>selectWork(activeWorkIndex+1));
     const gallery = document.querySelector('#project-gallery');
     const galleryFilters = document.querySelector('#gallery-filters');
     const galleryGrid = document.querySelector('#gallery-grid');
@@ -907,7 +1131,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     let galleryTag = '';
     function renderProjectTags() {
       tagsContainer.replaceChildren();
-      projectTags[activeProjectSlide].forEach(tag => {
+      projectWorks[activeWorkIndex].tags.forEach(tag => {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'tag-button'; button.textContent = tag;
         button.addEventListener('click', () => openGallery(tag));
@@ -931,7 +1155,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
         if ((galleryTag && !projectTags[index].includes(galleryTag)) || !searchText.includes(query)) return;
         const card = document.createElement('button');
         card.type = 'button'; card.className = 'gallery-card';
-        card.innerHTML = slide.art + '<span></span>';
+        card.innerHTML = galleryArtwork(slide.art) + '<span></span>';
         card.querySelector('span').textContent = slide.title;
         card.addEventListener('click', () => { closeGallery(); selectProjectSlide(index); });
         galleryGrid.append(card);
@@ -950,9 +1174,58 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     let copyChangeTimer;
     let zoomLevel=1,zoomedImage=null,panPointerId=null,panStartX=0,panStartY=0,panStartScrollX=0,panStartScrollY=0;
     function setImageZoom(level){zoomLevel=Math.min(3,Math.max(1,level));zoomStage.classList.toggle('can-pan',zoomLevel>1);if(!zoomedImage)return;const baseWidth=Math.min(window.innerWidth*.9,window.innerHeight*1.25,1320);zoomedImage.style.width=(baseWidth*zoomLevel)+'px';zoomLevelLabel.textContent=Math.round(zoomLevel*100)+'%'}
-    function openImageZoom(){const source=carouselWindow.querySelector('.carousel-slide.is-active .project-image');if(!source)return;zoomedImage=source.cloneNode(true);zoomedImage.classList.add('zoomed-image');zoomImageHolder.replaceChildren(zoomedImage);zoomLevel=1;zoomDialog.showModal();requestAnimationFrame(()=>{setImageZoom(1);zoomStage.scrollTo(0,0)})}
+    function openImageZoom(source=carouselWindow.querySelector('.carousel-slide.is-active .project-image')){if(!source)return;zoomedImage=source.cloneNode(true);zoomedImage.classList.remove('style-image');zoomedImage.removeAttribute('tabindex');zoomedImage.removeAttribute('role');zoomedImage.classList.add('zoomed-image');zoomImageHolder.replaceChildren(zoomedImage);zoomLevel=1;zoomDialog.showModal();requestAnimationFrame(()=>{setImageZoom(1);zoomStage.scrollTo(0,0)})}
     zoomDialog.querySelector('[data-zoom="in"]').addEventListener('click',()=>setImageZoom(zoomLevel+.5));zoomDialog.querySelector('[data-zoom="out"]').addEventListener('click',()=>setImageZoom(zoomLevel-.5));zoomDialog.querySelector('[data-zoom="reset"]').addEventListener('click',()=>{setImageZoom(1);zoomStage.scrollTo(0,0)});zoomDialog.querySelector('.zoom-close').addEventListener('click',()=>zoomDialog.close());zoomDialog.addEventListener('click',event=>{if(event.target===zoomDialog)zoomDialog.close()});zoomDialog.addEventListener('close',()=>{zoomImageHolder.replaceChildren();zoomedImage=null;zoomStage.classList.remove('can-pan','is-panning')});zoomStage.addEventListener('wheel',event=>{if(!event.ctrlKey)return;event.preventDefault();setImageZoom(zoomLevel+(event.deltaY<0?.25:-.25))},{passive:false});zoomStage.addEventListener('pointerdown',event=>{if(zoomLevel<=1||!event.target.closest('.zoomed-image'))return;panPointerId=event.pointerId;panStartX=event.clientX;panStartY=event.clientY;panStartScrollX=zoomStage.scrollLeft;panStartScrollY=zoomStage.scrollTop;zoomStage.classList.add('is-panning');zoomStage.setPointerCapture(event.pointerId);event.preventDefault()});zoomStage.addEventListener('pointermove',event=>{if(event.pointerId!==panPointerId)return;zoomStage.scrollLeft=panStartScrollX-(event.clientX-panStartX);zoomStage.scrollTop=panStartScrollY-(event.clientY-panStartY)});const stopImagePan=event=>{if(event.pointerId!==panPointerId)return;panPointerId=null;zoomStage.classList.remove('is-panning')};zoomStage.addEventListener('pointerup',stopImagePan);zoomStage.addEventListener('pointercancel',stopImagePan);zoomStage.addEventListener('lostpointercapture',stopImagePan);window.addEventListener('resize',()=>{if(zoomDialog.open)setImageZoom(zoomLevel)},{passive:true});
-    function selectProjectSlide(index){const nextIndex=(index+projectSlides.length)%projectSlides.length,changed=nextIndex!==activeProjectSlide;activeProjectSlide=nextIndex;carouselWindow.querySelectorAll('.carousel-slide').forEach((slide,i)=>{slide.classList.toggle('is-active',i===activeProjectSlide);slide.setAttribute('aria-hidden',String(i!==activeProjectSlide))});carouselDots.querySelectorAll('.carousel-dot').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===activeProjectSlide)));const updateCopy=()=>{const sample=projectCopySamples[activeProjectSlide];projectCopyTitle.textContent=sample.title;projectCopyText.textContent=sample.text;renderProjectTags();projectCopy.classList.remove('is-changing')};window.clearTimeout(copyChangeTimer);if(changed){projectCopy.classList.add('is-changing');copyChangeTimer=window.setTimeout(updateCopy,180)}else{updateCopy()}}
+    function galleryArtwork(art){
+      const template=document.createElement('template');
+      template.innerHTML=art;
+      template.content.querySelectorAll('a.video-preview').forEach(link=>{
+        const preview=document.createElement('div');
+        preview.className='video-preview';
+        preview.append(...link.childNodes);
+        link.replaceWith(preview);
+      });
+      return template.innerHTML;
+    }
+    function selectProjectSlide(index){
+      const nextIndex=(index+projectSlides.length)%projectSlides.length;
+      activeProjectSlide=nextIndex;
+      carouselWindow.querySelectorAll('.carousel-slide').forEach((slide,i)=>{slide.classList.toggle('is-active',i===nextIndex);slide.setAttribute('aria-hidden',String(i!==nextIndex))});
+      projectCarousel.querySelector('.zoom-hint').textContent=carouselWindow.querySelector('.is-active .video-preview')
+        ? 'Pulsa la foto para abrir el vídeo en YouTube'
+        : 'Pulsa la imagen para ampliarla y usar el zoom';
+      carouselDots.querySelectorAll('.carousel-dot').forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===nextIndex)));
+      requestAnimationFrame(fitWorkWindow);
+    }
+    function fitWorkWindow(){
+      if(!dialog.open || projectsLayout.hidden)return;
+      const body=dialog.querySelector('.page-body'), head=dialog.querySelector('.page-head');
+      const caption=carouselWindow.querySelector('.is-active .carousel-caption');
+      if(!caption)return;
+      const padding=getComputedStyle(body), controls=projectCarousel.querySelector('.carousel-controls');
+      const hint=projectCarousel.querySelector('.zoom-hint');
+      const stacked=getComputedStyle(projectsLayout).gridTemplateColumns.split(' ').length===1;
+      const outerHeight=element=>{const style=getComputedStyle(element);return element.getBoundingClientRect().height+parseFloat(style.marginTop)+parseFloat(style.marginBottom)};
+      const gap=stacked?(parseFloat(getComputedStyle(projectsLayout).rowGap)||0):0;
+      const reserved=head.getBoundingClientRect().height+parseFloat(padding.paddingTop)+parseFloat(padding.paddingBottom)
+        +outerHeight(caption)+outerHeight(controls)+outerHeight(hint)+4
+        +(stacked?projectCopy.getBoundingClientRect().height+gap:0);
+      const limit=Math.max(48,Math.floor(window.innerHeight*.94-reserved));
+      projectCarousel.style.setProperty('--work-image-limit',limit+'px');
+    }
+    window.addEventListener('resize',()=>requestAnimationFrame(fitWorkWindow),{passive:true});
+    
+/* CAMBIAR TIPO DE CAJA*/
+
+    function selectWork(index){
+      activeWorkIndex=(index+projectWorks.length)%projectWorks.length;
+      const work=projectWorks[activeWorkIndex];
+      projectSlides=work.slides;
+      projectCopyTitle.textContent=work.title;
+      projectCopyText.innerHTML=work.text;
+      renderProjectTags();
+      renderProjectCarousel();
+    }
     function renderProjectCarousel(){carouselWindow.replaceChildren();carouselDots.replaceChildren();projectSlides.forEach((slide,index)=>{const card=document.createElement('article');card.className='carousel-slide';card.setAttribute('aria-hidden','true');card.innerHTML=`${slide.art}<div class="carousel-caption"><b>${slide.title}</b><span>${slide.tag}</span></div>`;carouselWindow.append(card);const dot=document.createElement('button');dot.className='carousel-dot';dot.type='button';dot.setAttribute('aria-label',`Ver imagen ${index+1}: ${slide.title}`);dot.setAttribute('aria-pressed','false');dot.addEventListener('click',()=>selectProjectSlide(index));carouselDots.append(dot)});selectProjectSlide(0)}
     projectCarousel.addEventListener('click',event=>{if(event.target.closest('.project-image')){if(!suppressImageClick)openImageZoom();return}const direction=event.target.closest('[data-carousel]')?.dataset.carousel;if(direction==='prev')selectProjectSlide(activeProjectSlide-1);if(direction==='next')selectProjectSlide(activeProjectSlide+1)});
     let swipeStart = null;
@@ -1015,7 +1288,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
       window.addEventListener('blur',clearCloudHover);
       document.addEventListener('pointerout',event=>{if(!event.relatedTarget)clearCloudHover()});
     }
-    function openPage(key){const page=pages[key];if(!page)return;currentSectionKey=key;sharedGallery.hidden=true;title.textContent=page.title;kicker.textContent=page.kicker;const showStyle=key==='estilo';const showConcerns=key==='inquietudes';concernsLayout.hidden=!showConcerns;const showAbout=key==='sobre';aboutLayout.hidden=!showAbout;const showContact=key==='contacto';contactLayout.hidden=!showContact;const showCarousel=key==='proyectos'||key==='expandida';styleLayout.hidden=!showStyle;if(showStyle){styleGallery.hidden=true;styleLayout.querySelector('.style-copy').hidden=false;styleLayout.querySelector('.style-artists').hidden=false;}if(showCarousel){const expanded=key==='expandida';projectSlides=expanded?expandedSlides:digitalSlides;projectCopySamples=expanded?expandedCopySamples:digitalCopySamples;projectTags=expanded?expandedTags:digitalTags;}dialog.classList.toggle('projects-open',showCarousel||showStyle||showConcerns||showAbout||showContact);desc.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;options.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;detail.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;projectsLayout.hidden=!showCarousel;if(showCarousel){closeGallery();renderProjectCarousel()}else if(!showStyle&&!showConcerns&&!showAbout&&!showContact){desc.textContent=page.desc;options.replaceChildren();page.options.forEach(([label,icon,text],index)=>{const button=document.createElement('button');button.className='option';button.type='button';button.setAttribute('aria-pressed','false');button.innerHTML=`<span>${label}</span><span>${icon}</span>`;button.addEventListener('click',()=>{options.querySelectorAll('.option').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');detail.innerHTML=`<b>Opción ${String(index+1).padStart(2,'0')}</b>${text}`});options.append(button)});detail.innerHTML='<b>Elige tu camino</b>Esta página irá tomando forma contigo.'}dialog.showModal()}
+    function openPage(key){const page=pages[key];if(!page)return;currentSectionKey=key;sharedGallery.hidden=true;title.textContent=page.title;kicker.textContent=page.kicker;const showStyle=key==='estilo';const showConcerns=key==='inquietudes';concernsLayout.hidden=!showConcerns;const showAbout=key==='sobre';aboutLayout.hidden=!showAbout;const showContact=key==='contacto';contactLayout.hidden=!showContact;const showCarousel=key==='proyectos'||key==='expandida';styleLayout.hidden=!showStyle;if(showStyle){styleGallery.hidden=true;styleLayout.querySelector('.style-copy').hidden=false;styleLayout.querySelector('.style-artists').hidden=false;}if(showCarousel){projectWorks=key==='expandida'?oexp:pdigi;}dialog.classList.toggle('projects-open',showCarousel||showStyle||showConcerns||showAbout||showContact);desc.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;options.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;detail.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;projectsLayout.hidden=!showCarousel;if(showCarousel){closeGallery();selectWork(0)}else if(!showStyle&&!showConcerns&&!showAbout&&!showContact){desc.textContent=page.desc;options.replaceChildren();page.options.forEach(([label,icon,text],index)=>{const button=document.createElement('button');button.className='option';button.type='button';button.setAttribute('aria-pressed','false');button.innerHTML=`<span>${label}</span><span>${icon}</span>`;button.addEventListener('click',()=>{options.querySelectorAll('.option').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');detail.innerHTML=`<b>Opción ${String(index+1).padStart(2,'0')}</b>${text}`});options.append(button)});detail.innerHTML='<b>Elige tu camino</b>Esta página irá tomando forma contigo.'}dialog.showModal()}
     document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.open)));
     const starterMenu=document.querySelector('.starter-menu');
     document.body.append(starterMenu);
@@ -1055,6 +1328,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
       const margin=18;
       if(event.clientX>=bounds.left-margin&&event.clientX<=bounds.right+margin&&event.clientY>=bounds.top-margin&&event.clientY<=bounds.bottom+margin)ufoTarget.click();
     });
+    
   </script>
 </body>
 </html>
