@@ -503,6 +503,12 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
   .music-controls button:focus-visible, .music-controls input:focus-visible { outline:2px solid #fff4bd; outline-offset:3px; }
   .music-controls input { width:clamp(80px,11vw,140px); accent-color:#b9dfff; cursor:pointer; }
   .music-controls output { min-width:30px; text-align:right; }
+  /* El menú vive directamente bajo body para evitar los contextos de apilamiento de la ilustración. */
+  body > .starter-menu { position:fixed; top:clamp(14px,3vh,38px); right:clamp(14px,3vw,60px); left:auto; margin:0; z-index:90; pointer-events:auto; }
+  body > .starter-menu .starter-menu-panel { position:fixed; top:clamp(56px,calc(3vh + 42px),82px); right:clamp(14px,3vw,60px); left:auto; transform:none; width:min(220px,calc(100vw - 28px)); max-height:calc(100svh - 70px); overflow-y:auto; }
+  body:not(.character-arrived) > .starter-menu { visibility:hidden; }
+  body.character-arrived > .starter-menu { animation:arrival-fade .8s ease-out .5s both; }
+  @media (max-width:740px), (pointer:coarse) { .music-controls { display:none!important; } }
   .invocation-screen { position:fixed; inset:0; z-index:100; display:grid; place-content:center; justify-items:center; gap:20px; background:transparent; color:#fff; text-align:center; }
   .invocation-star { border:0; background:none; color:#fff1b7; font:clamp(100px,17vw,190px)/1 Georgia,serif; text-shadow:0 0 16px #fff3c8,0 0 44px #b4a9ff; cursor:pointer; animation:invocation-pulse 2.5s ease-in-out infinite alternate; }
   .invocation-star:hover { animation:invocation-wiggle .55s ease-in-out infinite; }
@@ -729,6 +735,11 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
           const request=hoverSound.play();if(request)request.catch(()=>{});
         }));
       }
+      document.querySelectorAll('#inicio .item').forEach(item=>item.addEventListener('pointerdown',event=>{
+        if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
+        hoverSound.pause();hoverSound.currentTime=0;
+        const request=hoverSound.play();if(request)request.catch(()=>{});
+      }));
     })();
   </script>
   <script>
@@ -914,18 +925,19 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     function moveCloudFromPointer(event){if(event.pointerType==='touch')return;const covered=event.target?.closest?.('button,a,dialog,.intro,.bubble,.small-stamp,.bottom-note,.option');if(covered){clearCloudHover();return}const matrix=cloudSvg.getScreenCTM();if(!matrix){clearCloudHover();return}const point=cloudSvg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;const cursor=point.matrixTransform(matrix.inverse());let nearest=null,bestScore=1.12;cloudMeshes.forEach((layer,layerIndex)=>layer.forEach((cloud,cloudIndex)=>{const centerX=((cloud.x+255*cloud.scale+cloudOffsets[layerIndex]+cloud.moveX)%1440+1440)%1440,centerY=cloud.y+126*cloud.scale+cloud.moveY,dx=((cursor.x-centerX+2160)%1440)-720,dy=cursor.y-centerY,score=(dx/(245*cloud.scale))**2+(dy/(120*cloud.scale))**2;if(score<bestScore){bestScore=score;nearest={layerIndex,cloudIndex,dx,dy}}}));clearCloudHover();if(nearest){const cloud=cloudMeshes[nearest.layerIndex][nearest.cloudIndex],distance=Math.hypot(nearest.dx,nearest.dy)||1;cloud.targetX=distance===1&&nearest.dx===0&&nearest.dy===0?0:-nearest.dx/distance*17;cloud.targetY=distance===1&&nearest.dx===0&&nearest.dy===0?-12:-nearest.dy/distance*11}}
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&cloudPatterns.length){
       const motionStart=performance.now(),cloudDurations=cloudPatterns.map(pattern=>Number(pattern.dataset.duration));
+      const touchOnly=window.matchMedia('(pointer:coarse)').matches;
       let cloudFrame=0,lastCloudFrame=0,lastPointerUpdate=0;
       const driftClouds=now=>{
         if(document.hidden){cloudFrame=0;return}
         cloudFrame=requestAnimationFrame(driftClouds);
-        if(now-lastCloudFrame<32)return;
+        if(now-lastCloudFrame<(touchOnly?50:32))return;
         lastCloudFrame=now;
         const elapsed=now-motionStart;
         cloudPatterns.forEach((pattern,index)=>{
           const offset=(elapsed/cloudDurations[index]*1440)%1440;
           cloudOffsets[index]=offset;
           pattern.setAttribute('patternTransform',`translate(${offset} 0)`);
-          cloudMeshes[index].forEach(cloud=>{
+          if(!touchOnly)cloudMeshes[index].forEach(cloud=>{
             cloud.moveX+=(cloud.targetX-cloud.moveX)*.27;
             cloud.moveY+=(cloud.targetY-cloud.moveY)*.27;
             if(Math.abs(cloud.moveX-cloud.targetX)<.1)cloud.moveX=cloud.targetX;
@@ -950,6 +962,7 @@ dialog#page.projects-open .close:hover { transform:rotate(18deg); }
     function openPage(key){const page=pages[key];if(!page)return;currentSectionKey=key;sharedGallery.hidden=true;title.textContent=page.title;kicker.textContent=page.kicker;const showStyle=key==='estilo';const showConcerns=key==='inquietudes';concernsLayout.hidden=!showConcerns;const showAbout=key==='sobre';aboutLayout.hidden=!showAbout;const showContact=key==='contacto';contactLayout.hidden=!showContact;const showCarousel=key==='proyectos'||key==='expandida';styleLayout.hidden=!showStyle;if(showStyle){styleGallery.hidden=true;styleLayout.querySelector('.style-copy').hidden=false;styleLayout.querySelector('.style-artists').hidden=false;}if(showCarousel){const expanded=key==='expandida';projectSlides=expanded?expandedSlides:digitalSlides;projectCopySamples=expanded?expandedCopySamples:digitalCopySamples;projectTags=expanded?expandedTags:digitalTags;}dialog.classList.toggle('projects-open',showCarousel||showStyle||showConcerns||showAbout||showContact);desc.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;options.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;detail.hidden=showCarousel||showStyle||showConcerns||showAbout||showContact;projectsLayout.hidden=!showCarousel;if(showCarousel){closeGallery();renderProjectCarousel()}else if(!showStyle&&!showConcerns&&!showAbout&&!showContact){desc.textContent=page.desc;options.replaceChildren();page.options.forEach(([label,icon,text],index)=>{const button=document.createElement('button');button.className='option';button.type='button';button.setAttribute('aria-pressed','false');button.innerHTML=`<span>${label}</span><span>${icon}</span>`;button.addEventListener('click',()=>{options.querySelectorAll('.option').forEach(item=>item.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');detail.innerHTML=`<b>Opción ${String(index+1).padStart(2,'0')}</b>${text}`});options.append(button)});detail.innerHTML='<b>Elige tu camino</b>Esta página irá tomando forma contigo.'}dialog.showModal()}
     document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.open)));
     const starterMenu=document.querySelector('.starter-menu');
+    document.body.append(starterMenu);
     starterMenu.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{starterMenu.open=false}));
     starterMenu.querySelector('[data-gallery]').addEventListener('click',()=>{starterMenu.open=false;if(!dialog.open){openPage('proyectos')}openSharedGallery('')});
     document.addEventListener('click',event=>{if(starterMenu.open&&!starterMenu.contains(event.target))starterMenu.open=false});
